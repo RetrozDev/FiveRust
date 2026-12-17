@@ -5,7 +5,6 @@ authors = ["FiveRust Contributors"]
 language = "en"
 multilingual = false
 src = "src"
-build_dir = "build"
 
 [rust]
 edition = "2021"
@@ -42,8 +41,8 @@ enable = false
 enable = true
 
 [build]
-create-missing = false
 build-dir = "build"
+create-missing = false
 
 [preprocessor.index]
 enable = true
