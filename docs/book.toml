@@ -9,19 +9,20 @@ src = "src"
 edition = "2021"
 
 [output.html]
-curly-quotes = true
+smart-punctuation = true
 mathjax = false
 no-section-label = false
 git-repository-url = "https://github.com/RetrozDev/FiveRust"
 git-repository-icon = "fa-github"
-favicon = "favicon.ico"
+edit-url-template = "https://github.com/RetrozDev/FiveRust/edit/main/docs/src/{path}"
 default-theme = "light"
-preferred-dark-theme = "dark"
-theme = "theme"
+preferred-dark-theme = "coal"
+additional-css = ["css/components.css"]
+additional-js = ["js/fiverust.js"]
 
 [output.html.fold]
 enable = true
-level = 2
+level = 0
 
 [output.html.search]
 enable = true
