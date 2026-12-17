@@ -1,0 +1,3 @@
+# Administration
+
+*Content coming soon.*

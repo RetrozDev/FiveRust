@@ -1,0 +1,3 @@
+# Assets
+
+*Content coming soon.*
