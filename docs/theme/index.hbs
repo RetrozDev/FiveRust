@@ -236,18 +236,18 @@
                     </main>
 
                     <nav class="page-nav" aria-label="Page navigation">
-                        {{#previous}}
-                        <a rel="prev" class="previous" href="{{ path_to_root }}{{link}}">
+                        {{#if previous}}
+                        <a rel="prev" class="previous" href="{{ path_to_root }}{{previous.url}}">
                             <span class="dir">Previous</span>
-                            <span class="ttl">{{title}}</span>
+                            <span class="ttl">{{previous.title}}</span>
                         </a>
-                        {{/previous}}
-                        {{#next}}
-                        <a rel="next prefetch" class="next" href="{{ path_to_root }}{{link}}">
+                        {{/if}}
+                        {{#if next}}
+                        <a rel="next prefetch" class="next" href="{{ path_to_root }}{{next.url}}">
                             <span class="dir">Next</span>
-                            <span class="ttl">{{title}}</span>
+                            <span class="ttl">{{next.title}}</span>
                         </a>
-                        {{/next}}
+                        {{/if}}
                     </nav>
 
                     <footer class="site-footer">
@@ -271,17 +271,17 @@
             </div>
 
             <nav class="nav-wide-wrapper" aria-label="Page navigation">
-                {{#previous}}
-                    <a rel="prev" href="{{ path_to_root }}{{link}}" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                {{#if previous}}
+                    <a rel="prev" href="{{ path_to_root }}{{previous.url}}" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
                         <i class="fa fa-angle-left"></i>
                     </a>
-                {{/previous}}
+                {{/if}}
 
-                {{#next}}
-                    <a rel="next prefetch" href="{{ path_to_root }}{{link}}" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                {{#if next}}
+                    <a rel="next prefetch" href="{{ path_to_root }}{{next.url}}" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                         <i class="fa fa-angle-right"></i>
                     </a>
-                {{/next}}
+                {{/if}}
             </nav>
 
         </div>
