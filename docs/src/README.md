@@ -26,7 +26,7 @@
 <tr><td>Primary Language</td><td>C++ / C#</td><td class="better"><strong>Rust</strong></td></tr>
 <tr><td>Memory Safety</td><td>Manual</td><td class="yes"><strong>Guaranteed</strong></td></tr>
 <tr><td>Concurrency</td><td>Thread-per-request</td><td class="yes"><strong>Native async/await</strong></td></tr>
-<tr><td>Performance</td><td>Good</td><td class="better"><strong>2&ndash;5&times. Faster</strong></td></tr>
+<tr><td>Performance</td><td>Good</td><td class="better"><strong>2&ndash;5&times; Faster</strong></td></tr>
 <tr><td>Type Safety</td><td>Partial</td><td class="yes"><strong>Complete</strong></td></tr>
 <tr><td>Hot Reload</td><td>Limited</td><td class="yes"><strong>Complete (all languages)</strong></td></tr>
 <tr><td>Observability</td><td>Basic</td><td class="yes"><strong>Built-in (metrics, tracing)</strong></td></tr>
@@ -108,12 +108,12 @@ cd my-server && fiverust dev
 
 ```text
 fiverust/
-??? fiverust-server/      # Core server (Rust, Tokio)
-??? fiverust-client/      # GTA V injection, hooking, NUI
-??? fiverust-sdk/         # Rust SDK (macros, ECS, NUI)
-??? fiverust-cli/         # Cargo-style CLI
-??? fiverust-common/      # Shared types, protocol
-??? resources/            # Built-in resources
+├── fiverust-server/      # Core server (Rust, Tokio)
+├── fiverust-client/      # GTA V injection, hooking, NUI
+├── fiverust-sdk/         # Rust SDK (macros, ECS, NUI)
+├── fiverust-cli/         # Cargo-style CLI
+├── fiverust-common/      # Shared types, protocol
+└── resources/            # Built-in resources
 ```
 
 ## Platforms
@@ -163,4 +163,3 @@ fiverust/
 ## License
 
 FiveRust is licensed under the **MIT License**. See [LICENSE](https://github.com/RetrozDev/FiveRust/blob/main/LICENSE).
-

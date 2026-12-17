@@ -10,7 +10,7 @@ edition = "2021"
 
 [output.html]
 smart-punctuation = true
-mathjax = false
+mathjax-support = false
 no-section-label = false
 git-repository-url = "https://github.com/RetrozDev/FiveRust"
 git-repository-icon = "fa-github"
