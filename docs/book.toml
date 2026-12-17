@@ -18,7 +18,7 @@ edit-url-template = "https://github.com/RetrozDev/FiveRust/edit/main/docs/src/{p
 default-theme = "light"
 preferred-dark-theme = "coal"
 additional-css = ["components.css"]
-additional-js = ["js/fiverust.js"]
+additional-js = ["fiverust.js"]
 
 [output.html.fold]
 enable = true
