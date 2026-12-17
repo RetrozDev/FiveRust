@@ -2,7 +2,7 @@
 
 use std::sync::Arc;
 use std::net::SocketAddr;
-use std::time::{Duration, Instant};
+use std::time::{Duration, Instant, UNIX_EPOCH};
 use anyhow::Result;
 use tracing::{debug, info};
 use tokio::net::UdpSocket;
@@ -10,7 +10,8 @@ use tokio::sync::{mpsc, RwLock, Mutex};
 use bytes::{Bytes, BytesMut, BufMut};
 use uuid::Uuid;
 
-use crate::{PeerState, ConnectionConfig};
+use crate::{PeerState, RakNetConfig};
+use rand;
 
 /// Connection state machine
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -49,7 +50,7 @@ pub struct Connection {
     // State
     state: Arc<RwLock<ConnectionState>>,
     guid: u64,
-    connected_at: Option<Instant>,
+    connected_at: Arc<RwLock<Option<Instant>>>,
     
     // Sequencing
     local_sequence: Arc<Mutex<u32>>,
@@ -76,13 +77,14 @@ pub struct Connection {
 
 impl Connection {
     pub fn new(addr: SocketAddr, config: ConnectionConfig, socket: Arc<UdpSocket>) -> Self {
+        let ping_interval = config.ping_interval;
         Self {
             addr,
             config,
             socket,
             state: Arc::new(RwLock::new(ConnectionState::Connecting)),
             guid: rand::random::<u64>() | 0x8000_0000_0000_0000,
-            connected_at: None,
+            connected_at: Arc::new(RwLock::new(None)),
             local_sequence: Arc::new(Mutex::new(0)),
             remote_sequence: Arc::new(Mutex::new(0)),
             ack_expected: Arc::new(Mutex::new(0)),
@@ -92,7 +94,7 @@ impl Connection {
             last_ping: Arc::new(Mutex::new(Instant::now())),
             last_pong: Arc::new(Mutex::new(Instant::now())),
             rtt: Arc::new(RwLock::new(Duration::from_millis(50))),
-            ping_interval: config.ping_interval,
+            ping_interval,
             packets_sent: Arc::new(std::sync::atomic::AtomicU64::new(0)),
             packets_received: Arc::new(std::sync::atomic::AtomicU64::new(0)),
             bytes_sent: Arc::new(std::sync::atomic::AtomicU64::new(0)),
@@ -221,7 +223,8 @@ impl Connection {
 
     async fn handle_pong(&self, packet: super::packet::Packet) -> Result<()> {
         let sent_at = packet.header.timestamp;
-        let rtt = Instant::now().duration_since(std::time::UNIX_EPOCH + Duration::from_nanos(sent_at as u64));
+        let sent_instant = UNIX_EPOCH + Duration::from_micros(sent_at);
+        let rtt = Instant::now().duration_since(sent_instant);
         
         *self.rtt.write().await = rtt;
         *self.last_pong.lock().await = Instant::now();
@@ -238,12 +241,13 @@ impl Connection {
 
     async fn handle_connected_pong(&self, packet: super::packet::Packet) -> Result<()> {
         let sent_at = packet.header.timestamp;
-        let rtt = Instant::now().duration_since(std::time::UNIX_EPOCH + Duration::from_nanos(sent_at as u64));
+        let sent_instant = UNIX_EPOCH + Duration::from_micros(sent_at);
+        let rtt = Instant::now().duration_since(sent_instant);
         *self.rtt.write().await = rtt;
         Ok(())
     }
 
-    async fn handle_connection_request(&self, packet: super::packet::Packet) -> Result<()> {
+    async fn handle_connection_request(&self, _packet: super::packet::Packet) -> Result<()> {
         // Server side: accept connection
         let accepted = super::packet::Packet::connection_accepted(self.guid);
         let data = accepted.encode()?;
@@ -254,14 +258,14 @@ impl Connection {
     async fn handle_connection_accepted(&self, _packet: super::packet::Packet) -> Result<()> {
         // Client side: connection accepted
         *self.state.write().await = ConnectionState::Connected;
-        self.connected_at = Some(Instant::now());
+        *self.connected_at.write().await = Some(Instant::now());
         info!("Connection established to {}", self.addr);
         Ok(())
     }
 
     async fn handle_new_incoming_connection(&self, _packet: super::packet::Packet) -> Result<()> {
         *self.state.write().await = ConnectionState::Connected;
-        self.connected_at = Some(Instant::now());
+        *self.connected_at.write().await = Some(Instant::now());
         info!("New incoming connection from {}", self.addr);
         Ok(())
     }
@@ -386,5 +390,3 @@ pub struct ConnectionStats {
     pub rtt: Duration,
 }
 
-use rand;
-use std::time::Duration;

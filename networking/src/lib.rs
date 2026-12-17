@@ -18,6 +18,12 @@ pub mod rpc;
 pub mod sync;
 pub mod voice;
 
+// Re-export config types from submodules
+pub use self::encryption::EncryptionConfig;
+pub use self::compression::{CompressionConfig, CompressionAlgorithm};
+pub use self::bandwidth::BandwidthConfig;
+pub use self::voice::VoiceConfig;
+
 use std::sync::Arc;
 use std::net::SocketAddr;
 use anyhow::Result;
@@ -308,115 +314,6 @@ pub struct RpcConfig {
     pub max_pending: usize,
     pub timeout_ms: u32,
     pub max_args_size: usize,
-}
-
-impl Default for RpcConfig {
-    fn default() -> Self {
-        Self {
-            max_pending: 1024,
-            timeout_ms: 5000,
-            max_args_size: 65536,
-        }
-    }
-}
-
-/// Voice configuration
-#[derive(Debug, Clone)]
-pub struct VoiceConfig {
-    pub enabled: bool,
-    pub codec: VoiceCodec,
-    pub sample_rate: u32,
-    pub channels: u8,
-    pub bitrate: u32,
-    pub jitter_buffer_ms: u32,
-}
-
-impl Default for VoiceConfig {
-    fn default() -> Self {
-        Self {
-            enabled: true,
-            codec: VoiceCodec::Opus,
-            sample_rate: 48000,
-            channels: 1,
-            bitrate: 32000,
-            jitter_buffer_ms: 40,
-        }
-    }
-}
-
-#[derive(Debug, Clone, Copy)]
-pub enum VoiceCodec {
-    Opus,
-    Silk,
-}
-
-/// Encryption configuration
-#[derive(Debug, Clone)]
-pub struct EncryptionConfig {
-    pub enabled: bool,
-    pub algorithm: EncryptionAlgorithm,
-    pub key_rotation_interval: std::time::Duration,
-}
-
-impl Default for EncryptionConfig {
-    fn default() -> Self {
-        Self {
-            enabled: true,
-            algorithm: EncryptionAlgorithm::XChaCha20Poly1305,
-            key_rotation_interval: std::time::Duration::from_secs(3600),
-        }
-    }
-}
-
-#[derive(Debug, Clone, Copy)]
-pub enum EncryptionAlgorithm {
-    XChaCha20Poly1305,
-    Aes256Gcm,
-}
-
-/// Compression configuration
-#[derive(Debug, Clone)]
-pub struct CompressionConfig {
-    pub enabled: bool,
-    pub algorithm: CompressionAlgorithm,
-    pub level: i32,
-    pub min_size: usize,
-}
-
-impl Default for CompressionConfig {
-    fn default() -> Self {
-        Self {
-            enabled: true,
-            algorithm: CompressionAlgorithm::Zstd,
-            level: 3,
-            min_size: 64,
-        }
-    }
-}
-
-#[derive(Debug, Clone, Copy)]
-pub enum CompressionAlgorithm {
-    Zstd,
-    Lz4,
-    None,
-}
-
-/// Bandwidth configuration
-#[derive(Debug, Clone)]
-pub struct BandwidthConfig {
-    pub max_incoming_bps: u64,
-    pub max_outgoing_bps: u64,
-    pub burst_allowance: f32,
-}
-
-impl Default for BandwidthConfig {
-    fn default() -> Self {
-        Self {
-            max_incoming_bps: 10_000_000,
-            max_outgoing_bps: 50_000_000,
-            burst_allowance: 1.5,
-        }
-    }
 }
 
 use std::collections::HashMap;

@@ -21,10 +21,9 @@ flume = { workspace = true }
 uuid = { workspace = true }
 chrono = { workspace = true }
 mlua = { workspace = true }
-boa = { workspace = true }
+Boa = { workspace = true }
 
 # Internal
-fiverust-resource = { path = "../resource-system" }
 fiverust-network = { path = "../networking" }
 fiverust-sdk = { path = "../rust-sdk" }
 

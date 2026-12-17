@@ -92,15 +92,16 @@ impl CongestionState {
 pub struct CongestionControl {
     config: CongestionConfig,
     state: Arc<Mutex<CongestionState>>,
-    remote_states: Arc<RwLock<HashMap<SocketAddr, CongestionState>>>,
+    remote_states: Arc<RwLock<HashMap<SocketAddr, Arc<Mutex<CongestionState>>>>>,
 }
 
 impl CongestionControl {
     pub fn new(config: CongestionConfig) -> Self {
+        let config = config;
         Self {
             config,
             state: Arc::new(Mutex::new(CongestionState::new(&config))),
-            remote_states: Arc::new(RwLock::new(HashMap::new())),
+            remote_states: Arc::new(RwLock::new(HashMap::<SocketAddr, Arc<Mutex<CongestionState>>>::new())),
         }
     }
 

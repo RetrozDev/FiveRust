@@ -1,0 +1,11 @@
+C:\Users\Ryan\Dev\FiveRust\target\debug\build\either/e409a12d5997627c\out\either-e409a12d5997627c.d: C:\Users\Ryan\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\either-1.19.0\src\lib.rs C:\Users\Ryan\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\either-1.19.0\src\serde_untagged.rs C:\Users\Ryan\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\either-1.19.0\src\serde_untagged_optional.rs C:\Users\Ryan\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\either-1.19.0\src\iterator.rs C:\Users\Ryan\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\either-1.19.0\src\into_either.rs
+
+C:\Users\Ryan\Dev\FiveRust\target\debug\build\either/e409a12d5997627c\out\libeither-e409a12d5997627c.rlib: C:\Users\Ryan\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\either-1.19.0\src\lib.rs C:\Users\Ryan\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\either-1.19.0\src\serde_untagged.rs C:\Users\Ryan\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\either-1.19.0\src\serde_untagged_optional.rs C:\Users\Ryan\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\either-1.19.0\src\iterator.rs C:\Users\Ryan\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\either-1.19.0\src\into_either.rs
+
+C:\Users\Ryan\Dev\FiveRust\target\debug\build\either/e409a12d5997627c\out\libeither-e409a12d5997627c.rmeta: C:\Users\Ryan\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\either-1.19.0\src\lib.rs C:\Users\Ryan\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\either-1.19.0\src\serde_untagged.rs C:\Users\Ryan\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\either-1.19.0\src\serde_untagged_optional.rs C:\Users\Ryan\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\either-1.19.0\src\iterator.rs C:\Users\Ryan\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\either-1.19.0\src\into_either.rs
+
+C:\Users\Ryan\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\either-1.19.0\src\lib.rs:
+C:\Users\Ryan\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\either-1.19.0\src\serde_untagged.rs:
+C:\Users\Ryan\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\either-1.19.0\src\serde_untagged_optional.rs:
+C:\Users\Ryan\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\either-1.19.0\src\iterator.rs:
+C:\Users\Ryan\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\either-1.19.0\src\into_either.rs:

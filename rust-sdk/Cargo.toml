@@ -1,0 +1,45 @@
+[package]
+name = "fiverust-sdk"
+version = { workspace = true }
+edition = { workspace = true }
+license = { workspace = true }
+repository = { workspace = true }
+description = "FiveRust Rust SDK - Native Rust resource development with macros"
+
+[lib]
+proc-macro = true
+
+[dependencies]
+# Workspace
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "time", "sync", "fs", "io-util", "signal"] }
+tracing = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+parking_lot = { workspace = true }
+dashmap = { workspace = true }
+uuid = { workspace = true, features = ["v4", "v7", "serde", "fast-rng"] }
+chrono = { workspace = true }
+rand = { workspace = true }
+bincode = { workspace = true }
+glam = { workspace = true }
+bytes = { workspace = true }
+rmp-serde = { workspace = true }
+sqlx = { workspace = true, features = ["runtime-tokio", "postgres", "mysql", "sqlite", "chrono", "uuid", "json", "macros"] }
+async-trait = { workspace = true }
+futures = { workspace = true }
+
+# Proc macro
+proc-macro2 = "1.0"
+quote = "1.0"
+syn = { version = "2.0", features = ["full", "extra-traits", "visit", "visit-mut"] }
+
+# Internal
+fiverust-network = { path = "../networking" }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+pretty_assertions = { workspace = true }
+tokio-test = { workspace = true }
+

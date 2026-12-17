@@ -1,0 +1,9 @@
+C:\Users\Ryan\Dev\FiveRust\target\debug\build\anstyle-parse/2cee482c76205773\out\anstyle_parse-2cee482c76205773.d: C:\Users\Ryan\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-parse-1.0.1\src\lib.rs C:\Users\Ryan\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-parse-1.0.1\src\params.rs C:\Users\Ryan\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-parse-1.0.1\src\state\mod.rs C:\Users\Ryan\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-parse-1.0.1\src\state\definitions.rs C:\Users\Ryan\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-parse-1.0.1\src\state\table.rs
+
+C:\Users\Ryan\Dev\FiveRust\target\debug\build\anstyle-parse/2cee482c76205773\out\libanstyle_parse-2cee482c76205773.rmeta: C:\Users\Ryan\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-parse-1.0.1\src\lib.rs C:\Users\Ryan\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-parse-1.0.1\src\params.rs C:\Users\Ryan\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-parse-1.0.1\src\state\mod.rs C:\Users\Ryan\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-parse-1.0.1\src\state\definitions.rs C:\Users\Ryan\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-parse-1.0.1\src\state\table.rs
+
+C:\Users\Ryan\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-parse-1.0.1\src\lib.rs:
+C:\Users\Ryan\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-parse-1.0.1\src\params.rs:
+C:\Users\Ryan\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-parse-1.0.1\src\state\mod.rs:
+C:\Users\Ryan\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-parse-1.0.1\src\state\definitions.rs:
+C:\Users\Ryan\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\anstyle-parse-1.0.1\src\state\table.rs:

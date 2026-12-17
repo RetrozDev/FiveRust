@@ -31,7 +31,7 @@ clap = { workspace = true }
 indicatif = { workspace = true }
 console = { workspace = true }
 mlua = { workspace = true }
-boa = { workspace = true }
+Boa = { workspace = true }
 bytes = { workspace = true }
 socket2 = { workspace = true }
 async-trait = { workspace = true }

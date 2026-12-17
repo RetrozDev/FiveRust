@@ -30,7 +30,7 @@ zstd = { workspace = true }
 lz4 = { workspace = true }
 ring = { workspace = true }
 mlua = { workspace = true }
-boa = { workspace = true }
+Boa = { workspace = true }
 bytes = { workspace = true }
 socket2 = { workspace = true }
 async-trait = { workspace = true }
@@ -51,13 +51,10 @@ windows = { workspace = true }
 # Memory/Injection
 pelite = "0.7"
 goblin = "0.7"
-memory = { version = "0.1", features = ["winapi"] }
+memory = "1.1"
 
 # CEF/NUI
-cef = { version = "0.1", features = ["dylib"] }
-
-# Graphics
-windows = { workspace = true }
+cef = { workspace = true }
 
 [dev-dependencies]
 tempfile = { workspace = true }

@@ -20,21 +20,21 @@ use tracing::{info, debug, warn, error};
 use tokio::net::UdpSocket;
 use tokio::sync::{mpsc, RwLock, Mutex};
 use bytes::{Bytes, BytesMut, BufMut, Buf};
-use uuid::Uuid;
+use rand;
 
 use self::connection::{Connection, ConnectionState, ConnectionConfig};
-use self::packet::{Packet, PacketType, PacketHeader, ReliablePacket};
-use self::reliability::{ReliabilityLayer, AckTracker};
+use self::packet::{Packet, PacketType, PacketHeader};
+use self::reliability::{ReliabilityLayer, ReliabilityConfig, AckTracker};
 use self::fragmentation::{FragmentManager, FragmentConfig};
 use self::congestion::{CongestionControl, CongestionConfig};
-use self::bandwidth::BandwidthTracker;
+use self::bandwidth::{BandwidthTracker, BandwidthConfig};
 
-use crate::{EncryptionManager, CompressionManager, BandwidthManager, PeerInfo, PeerState, RakNetConfig};
+use crate::{EncryptionManager, CompressionManager, BandwidthManager, RakNetConfig};
 
 /// RakNet Manager - Main entry point for RakNet networking
 pub struct RakNetManager {
     config: RakNetConfig,
-    socket: Arc<UdpSocket>,
+    socket: Arc<Mutex<UdpSocket>>,
     encryption: Arc<EncryptionManager>,
     compression: Arc<CompressionManager>,
     bandwidth_mgr: Arc<BandwidthManager>,
@@ -74,16 +74,16 @@ impl RakNetManager {
         
         let manager = Self {
             config,
-            socket: Arc::new(UdpSocket::bind("0.0.0.0:0").await?),
+            socket: Arc::new(Mutex::new(UdpSocket::bind("0.0.0.0:0").await?)),
             encryption,
             compression,
             bandwidth_mgr,
             connections: Arc::new(RwLock::new(HashMap::new())),
             incoming_connections: Arc::new(Mutex::new(HashMap::new())),
-            reliability: Arc::new(ReliabilityLayer::new()),
+            reliability: Arc::new(ReliabilityLayer::new(ReliabilityConfig::default())),
             fragmentation: Arc::new(FragmentManager::new(FragmentConfig::default())),
             congestion: Arc::new(CongestionControl::new(CongestionConfig::default())),
-            bandwidth_tracker: Arc::new(BandwidthTracker::new()),
+            bandwidth_tracker: Arc::new(BandwidthTracker::new(BandwidthConfig::default())),
             packet_tx,
             packet_rx: Arc::new(Mutex::new(packet_rx)),
             event_tx,
@@ -96,10 +96,11 @@ impl RakNetManager {
     }
 
     /// Start as server
-    pub async fn start_server(&self, addr: SocketAddr) -> Result<()> {
+    pub async fn start_server(&mut self, addr: SocketAddr) -> Result<()> {
         info!("Starting RakNet server on {}", addr);
         
-        self.socket.bind(addr).await?;
+        // Bind the socket
+        self.socket.lock().await.bind(addr).await?;
         self.running.store(true, std::sync::atomic::Ordering::SeqCst);
         
         // Start packet receive loop
@@ -111,19 +112,19 @@ impl RakNetManager {
         // Start keepalive loop
         self.start_keepalive_loop().await;
         
-        info!("RakNet server started on {}", self.socket.local_addr()?);
+        let local_addr = self.socket.lock().await.local_addr()?;
+        info!("RakNet server started on {}", local_addr);
         Ok(())
     }
 
-    /// Connect as client
-    pub async fn connect(&self, server_addr: SocketAddr) -> Result<()> {
+    /// Start as client
+    pub async fn connect(&mut self, server_addr: SocketAddr) -> Result<()> {
         info!("Connecting to RakNet server at {}", server_addr);
-        
         self.server_addr = Some(server_addr);
         self.running.store(true, std::sync::atomic::Ordering::SeqCst);
         
         // Bind to random local port
-        self.socket.bind("0.0.0.0:0").await?;
+        self.socket.lock().await.bind("0.0.0.0:0").await?;
         
         // Start receive loop
         self.start_receive_loop().await;
@@ -160,16 +161,16 @@ impl RakNetManager {
         }
         
         // Compress if needed
-        let data = self.compression.compress(data).await?;
+        let data = self.compression.compress(data)?;
         
         // Encrypt
-        let data = self.encryption.encrypt(data).await?;
+        let data = self.encryption.encrypt(data, &[]).await?;
         
         // Create packet
         let packet = if reliable {
-            Packet::reliable(data, self.reliability.next_sequence().await)
+            Packet::reliable(data.into(), self.reliability.next_sequence().await)
         } else {
-            Packet::unreliable(data)
+            Packet::unreliable(data.into())
         };
         
         // Fragment if needed
@@ -182,7 +183,7 @@ impl RakNetManager {
         
         // Track bandwidth
         self.bandwidth_tracker.record_outgoing(data.len()).await;
-        self.bandwidth_mgr.record_outgoing(data.len()).await;
+        self.bandwidth_mgr.record_outgoing(addr, data.len()).await;
         
         Ok(())
     }
@@ -271,7 +272,7 @@ impl RakNetManager {
                         }
                         
                         // Decrypt
-                        let data = match encryption.decrypt(data).await {
+                        let data = match encryption.decrypt(&data, &[]).await {
                             Ok(d) => d,
                             Err(e) => {
                                 debug!("Failed to decrypt packet from {}: {}", addr, e);
@@ -280,7 +281,7 @@ impl RakNetManager {
                         };
                         
                         // Decompress
-                        let data = match compression.decompress(data).await {
+                        let data = match compression.decompress(&data) {
                             Ok(d) => d,
                             Err(e) => {
                                 debug!("Failed to decompress packet from {}: {}", addr, e);
@@ -403,5 +404,3 @@ pub enum RakNetEvent {
     ConnectionLost(SocketAddr, String),
     PacketReceived(SocketAddr, Packet),
 }
-
-use rand;

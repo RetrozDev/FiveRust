@@ -1,6 +1,6 @@
 //! RakNet packet definitions and encoding/decoding
 
-use std::time::{Duration, SystemTime, UNIX_EPOCH};
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 use anyhow::Result;
 use bytes::{Bytes, BytesMut, BufMut, Buf};
 use uuid::Uuid;
@@ -126,8 +126,9 @@ impl Packet {
         }
     }
 
-    /// Create ping
-    pub fn ping(timestamp: u64) -> Self {
+    /// Create ping with instant timestamp
+    pub fn ping(instant: Instant) -> Self {
+        let timestamp = instant.duration_since(UNIX_EPOCH).unwrap().as_micros() as u64;
         let mut data = BytesMut::new();
         data.put_u64(timestamp);
         
@@ -528,4 +529,3 @@ impl From<u8> for PacketType {
 }
 
 use rand;
-use std::time::Duration;

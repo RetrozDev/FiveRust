@@ -37,6 +37,7 @@ impl Default for ReliabilityConfig {
 struct PendingAck {
     sequence: u32,
     packet: Packet,
+    addr: SocketAddr,
     sent_at: Instant,
     retries: u8,
 }
@@ -93,6 +94,7 @@ impl ReliabilityLayer {
             let pending = PendingAck {
                 sequence,
                 packet,
+                addr,
                 sent_at: Instant::now(),
                 retries: 0,
             };
@@ -229,7 +231,7 @@ impl ReliabilityLayer {
                     // Retransmit
                     pending_ack.retries += 1;
                     pending_ack.sent_at = now;
-                    output.push((pending_ack.packet.header.guid.into(), pending_ack.packet.clone()));
+                    output.push((pending_ack.addr, pending_ack.packet.clone()));
                     self.packets_retransmitted.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
                     trace!("Retransmitting sequence {} (attempt {})", sequence, pending_ack.retries);
                 }
@@ -263,6 +265,29 @@ pub struct ReliabilityStats {
     pub packets_retransmitted: u64,
     pub acks_sent: u64,
     pub acks_received: u64,
+}
+
+/// AckTracker for external use
+#[derive(Debug, Default)]
+pub struct AckTracker {
+    sequences: std::collections::VecDeque<u32>,
+}
+
+impl AckTracker {
+    pub fn new() -> Self {
+        Self::default()
+    }
+    
+    pub fn add(&mut self, sequence: u32) {
+        self.sequences.push_back(sequence);
+        if self.sequences.len() > 4096 {
+            self.sequences.pop_front();
+        }
+    }
+    
+    pub fn has(&self, sequence: u32) -> bool {
+        self.sequences.contains(&sequence)
+    }
 }
 
 use std::net::SocketAddr;
