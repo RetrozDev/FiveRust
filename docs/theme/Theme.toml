@@ -1,42 +1,102 @@
-# FiveRust Documentation Theme Configuration
+# FiveRust Documentation Theme
 
 [theme]
 name = "fiverust"
-version = "1.0.0"
-description = "Premium theme for FiveRust documentation - navy/orange brand, modern, accessible"
+version = "2.0.0"
+description = "Modern, clean documentation theme for FiveRust - inspired by Vite, Tailwind CSS, and shadcn/ui"
 author = "FiveRust Contributors"
 homepage = "https://github.com/fiverust/fiverust"
 license = "MIT"
 minimum_mdbook_version = "0.4.0"
 
 [theme.variables]
-primary_color = "#1e3a5f"
-primary_hover = "#162d4a"
-accent_color = "#e86c00"
-accent_hover = "#cc5a00"
-accent_light = "#ff8c1a"
-font_sans = "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-font_mono = "'JetBrains Mono', 'Fira Code', 'SF Mono', Consolas, monospace"
+# Brand colors
+primary = "#1e3a5f"
+primary-hover = "#162d4a"
+primary-light = "#2a4a7a"
+accent = "#e86c00"
+accent-hover = "#cc5a00"
+accent-light = "#ff8c1a"
+accent-bg = "#fff4eb"
+accent-border = "#ffd6b3"
+
+# Semantic colors
+success = "#22c55e"
+success-bg = "#f0fdf4"
+success-border = "#bbf7d0"
+warning = "#f59e0b"
+warning-bg = "#fffbeb"
+warning-border = "#fde68a"
+danger = "#ef4444"
+danger-bg = "#fef2f2"
+danger-border = "#fecaca"
+info = "#3b82f6"
+info-bg = "#eff6ff"
+info-border = "#bfdbfe"
+
+# Typography
+font-sans = "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+font-mono = "'JetBrains Mono', 'Fira Code', 'SF Mono', Consolas, monospace"
+
+# Spacing
+space-1 = "4px"
+space-2 = "8px"
+space-3 = "12px"
+space-4 = "16px"
+space-5 = "24px"
+space-6 = "32px"
+space-8 = "48px"
+space-10 = "64px"
+space-12 = "96px"
+
+# Border radius
 radius = "8px"
-radius_lg = "12px"
-shadow = "0 2px 8px rgba(0,0,0,0.08)"
-shadow_lg = "0 8px 32px rgba(0,0,0,0.12)"
+radius-lg = "12px"
+radius-xl = "16px"
+
+# Shadows
+shadow-sm = "0 1px 2px rgba(0,0,0,0.05)"
+shadow = "0 4px 12px rgba(0,0,0,0.08)"
+shadow-lg = "0 12px 40px rgba(0,0,0,0.12)"
+shadow-xl = "0 20px 60px rgba(0,0,0,0.15)"
+
+# Transitions
 transition = "160ms ease"
+transition-slow = "240ms ease"
+
+# Layout
+header-height = "64px"
+sidebar-width = "280px"
+content-max-width = "900px"
 
 [theme.extra]
+# Navigation
 show_version_selector = true
 show_edit_link = true
 show_github_link = true
 show_discord_link = true
+
+# Features
 enable_tabs = true
 enable_admonitions = true
 enable_mermaid = true
+enable_toc = true
+enable_copy_code = true
+
+# Social
 github_url = "https://github.com/fiverust/fiverust"
 discord_url = "https://discord.gg/fiverust"
+
+# Versions
 versions = [
     { name = "v0.1.0 (Latest)", url = "/" },
     { name = "v0.0.1 (Alpha)", url = "/v0.0.1/" }
 ]
+
+# Search
 search = true
 search_limit = 30
+search_teaser_words = 30
+
+# Footer
 copyright = "© 2025 FiveRust Contributors. MIT License."
