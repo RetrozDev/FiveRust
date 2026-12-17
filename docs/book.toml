@@ -49,9 +49,6 @@ enable = true
 [preprocessor.links]
 enable = true
 
-[preprocessor.uml]
-enable = true
-
 [preprocessor.mermaid]
 enable = true
 command = "mmdc"
