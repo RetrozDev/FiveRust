@@ -1,27 +1,29 @@
 # FiveRust Documentation Theme Configuration
 
 [theme]
-# Theme metadata
 name = "fiverust"
 version = "1.0.0"
-description = "Custom theme for FiveRust documentation with dark/light mode, accessibility, and responsive design"
+description = "Premium theme for FiveRust documentation - navy/orange brand, modern, accessible"
 author = "FiveRust Contributors"
 homepage = "https://github.com/fiverust/fiverust"
 license = "MIT"
-
-# Minimum mdBook version required
 minimum_mdbook_version = "0.4.0"
 
-# Theme configuration
 [theme.variables]
-# Custom CSS variables that can be overridden
 primary_color = "#1e3a5f"
+primary_hover = "#162d4a"
 accent_color = "#e86c00"
+accent_hover = "#cc5a00"
+accent_light = "#ff8c1a"
 font_sans = "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-font_mono = "'JetBrains Mono', 'Fira Code', Consolas, monospace"
+font_mono = "'JetBrains Mono', 'Fira Code', 'SF Mono', Consolas, monospace"
+radius = "8px"
+radius_lg = "12px"
+shadow = "0 2px 8px rgba(0,0,0,0.08)"
+shadow_lg = "0 8px 32px rgba(0,0,0,0.12)"
+transition = "160ms ease"
 
 [theme.extra]
-# Additional theme options
 show_version_selector = true
 show_edit_link = true
 show_github_link = true
@@ -29,26 +31,12 @@ show_discord_link = true
 enable_tabs = true
 enable_admonitions = true
 enable_mermaid = true
-enable_api_docs = true
-
-# Social links
 github_url = "https://github.com/fiverust/fiverust"
 discord_url = "https://discord.gg/fiverust"
-
-# Version info
 versions = [
     { name = "v0.1.0 (Latest)", url = "/" },
     { name = "v0.0.1 (Alpha)", url = "/v0.0.1/" }
 ]
-
-# Search configuration
 search = true
 search_limit = 30
-search_teaser_words = 30
-
-# Analytics (optional)
-# google_analytics = "GA_MEASUREMENT_ID"
-# plausible_domain = "docs.fiverust.dev"
-
-# Footer
 copyright = "© 2025 FiveRust Contributors. MIT License."

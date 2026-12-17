@@ -7,287 +7,142 @@
     <meta name="generator" content="mdBook {{mdbook_version}}">
     <title>{{#if page.title}}{{page.title}} - {{/if}}{{book.title}}</title>
     
-    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="{{root_path}}favicon.svg">
     <link rel="icon" type="image/x-icon" href="{{root_path}}favicon.ico">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{root_path}}favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="{{root_path}}favicon-16x16.png">
     <link rel="apple-touch-icon" href="{{root_path}}apple-touch-icon.png">
     <link rel="manifest" href="{{root_path}}site.webmanifest">
     
-    <!-- Preconnect for fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     
-    <!-- mdBook default styles -->
-    <link rel="stylesheet" href="{{root_path}}css/variables.css">
-    <link rel="stylesheet" href="{{root_path}}css/general.css">
-    <link rel="stylesheet" href="{{root_path}}css/chrome.css">
-    <link rel="stylesheet" href="{{root_path}}css/print.css" media="print">
-    
-    <!-- Custom theme styles -->
     <link rel="stylesheet" href="{{root_path}}theme.css">
-    
-    <!-- Syntax highlighting -->
     <link rel="stylesheet" href="{{root_path}}highlight.css">
-    
-    {{#each book.extra.head}}
-    {{this}}
-    {{/each}}
 </head>
-<body class="{{#if page.draft}}draft{{/if}}">
-    <a href="#main-content" class="skip-link">Skip to main content</a>
+<body class="theme-{{#if theme}}dark{{else}}light{{/if}}">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
     
-    <!-- Header -->
-    <header class="site-header" role="banner">
-        <div class="header-container">
-            <!-- Mobile menu toggle -->
-            <button class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="sidebar">
+    <header class="header" role="banner">
+        <div class="header-inner">
+            <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="sidebar">
                 <span class="hamburger" aria-hidden="true"></span>
             </button>
             
-            <!-- Logo/Brand -->
-            <a href="{{root_path}}" class="site-brand" aria-label="{{book.title}} - Home">
-                <svg class="brand-icon" aria-hidden="true" viewBox="0 0 32 32" width="32" height="32">
-                    <rect width="32" height="32" rx="6" fill="currentColor"/>
-                    <path d="M8 12h16M8 16h12M8 20h8" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+            <a href="{{root_path}}" class="brand" aria-label="FiveRust - Accueil">
+                <svg class="brand-icon" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+                    <rect width="32" height="32" rx="8" fill="currentColor"/>
+                    <path d="M8 11h16M8 16h12M8 21h8" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
                 </svg>
                 <span class="brand-text">FiveRust</span>
-                <span class="brand-version" aria-label="Version">{{book.version}}</span>
+                <span class="brand-badge">v0.1</span>
             </a>
             
-            <!-- Version selector -->
-            <div class="version-selector" role="combobox" aria-label="Documentation version">
-                <button class="version-btn" aria-expanded="false" aria-haspopup="listbox">
-                    <span class="version-current">v{{book.version}}</span>
-                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z" fill="currentColor"/></svg>
+            <nav class="header-nav" aria-label="Navigation principale">
+                <a href="{{root_path}}getting-started/" class="nav-link">Démarrage</a>
+                <a href="{{root_path}}server/" class="nav-link">Serveur</a>
+                <a href="{{root_path}}scripting/" class="nav-link">Scripting</a>
+                <a href="{{root_path}}rust-sdk/" class="nav-link">Rust SDK</a>
+                <a href="{{root_path}}api/" class="nav-link">API</a>
+            </nav>
+            
+            <div class="header-actions">
+                <div class="search-wrapper" role="search">
+                    <label for="search-input" class="sr-only">Rechercher</label>
+                    <input type="search" id="search-input" class="search-input" placeholder="Rechercher… (Ctrl+K)" autocomplete="off" aria-autocomplete="list" aria-controls="search-results">
+                    <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                    <div id="search-results" class="search-results" role="listbox" aria-label="Résultats"></div>
+                    <kbd class="search-shortcut" aria-hidden="true">⌘K</kbd>
+                </div>
+                
+                <button class="theme-toggle" aria-label="Changer de thème" aria-pressed="false" title="Thème">
+                    <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                    <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
                 </button>
-                <ul class="version-dropdown" role="listbox" aria-label="Available versions">
-                    <li role="option" aria-selected="true"><a href="{{root_path}}">v{{book.version}} (Latest)</a></li>
-                    {{#each book.extra.versions}}
-                    <li role="option"><a href="{{this.url}}">{{this.name}}</a></li>
-                    {{/each}}
-                </ul>
-            </div>
-            
-            <!-- GitHub link -->
-            <a href="{{book.git_repository_url}}" class="header-github" target="_blank" rel="noopener noreferrer" aria-label="View on GitHub">
-                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
-                </svg>
-            </a>
-            
-            <!-- Theme toggle -->
-            <button class="theme-toggle" aria-label="Toggle dark/light theme" aria-pressed="false" title="Toggle theme">
-                <svg class="icon-sun" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="12" cy="12" r="5"/>
-                    <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
-                </svg>
-                <svg class="icon-moon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
-                </svg>
-            </button>
-            
-            <!-- Search -->
-            <div class="search-wrapper" role="search" aria-label="Search documentation">
-                <label for="search-input" class="visually-hidden">Search documentation</label>
-                <input type="search" id="search-input" class="search-input" placeholder="Search docs... (Ctrl+K)" autocomplete="off" aria-autocomplete="list" aria-controls="search-results">
-                <svg class="search-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-                <div id="search-results" class="search-results" role="listbox" aria-label="Search results"></div>
-                <kbd class="search-shortcut" aria-hidden="true">Ctrl+K</kbd>
+                
+                <a href="https://github.com/fiverust/fiverust" class="github-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.23c-3.34.73-4.03-1.42-4.03-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49.997.11-.78.42-1.31.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23A11.5 11.5 0 0112 5.8c1.02 0 2.05.14 3 1.23.77.15 1.33.32 1.88.44.16.1.22.22.17.34C18.16 3.52 15 3.5 12 3.5 6.48 3.5 2 7.98 2 13.5c0 4.08 2.68 7.44 6.4 8.58.47.54.72 1.29.57 2.1-.1.55-.38 1.1-.74 1.56A12 12 0 014 22.5c0 6.63 5.37 12 12 12 6.63 0 12-5.37 12-12C24 5.37 18.63 0 12 0z"/></svg>
+                </a>
+                
+                <a href="https://discord.gg/fiverust" class="discord-link" target="_blank" rel="noopener noreferrer" aria-label="Discord">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.38-.42.77-.63 1.14a18.9 18.9 0 0 0-5.06 0 12.33 12.33 0 0 0-.626-1.14.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.675 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.083.083 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-.47.077.077 0 0 0 .023-.113 13.1 13.1 0 0 0-.483-1.45c.814-1.29 1.84-2.47 3.066-3.486a.077.077 0 0 0-.018-.127.074.074 0 0 0-.105-.024c-1.72.695-3.57 1.176-5.52 1.176-1.95 0-3.8-.48-5.52-1.177a.077.077 0 0 0-.105.024.075.075 0 0 0-.018.127c1.228 1.014 2.253 2.196 3.067 3.486a12.89 12.89 0 0 0-.483 1.45.077.077 0 0 0 .023.113 13.6 13.6 0 0 0 1.226.47.077.077 0 0 0 .084.028 19.93 19.93 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.43-4.61-.54-9.196-3.547-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+                </a>
             </div>
         </div>
     </header>
     
-    <div class="site-wrapper">
-        <!-- Sidebar -->
-        <aside class="sidebar" id="sidebar" role="navigation" aria-label="Documentation navigation">
-            <nav class="sidebar-nav">
-                {{#each sections}}
-                {{#if this.0}}
-                <div class="sidebar-section">
-                    <h3 class="sidebar-section-title">{{this.0}}</h3>
-                    <ul class="sidebar-list" role="list">
-                        {{#each this.1}}
-                        <li>
-                            {{#if this.url}}
-                            <a href="{{root_path}}{{this.url}}" class="sidebar-link{{#if this.active}} active{{/if}}" {{#if this.active}}aria-current="page"{{/if}}>{{this.name}}</a>
-                            {{else}}
-                            <span class="sidebar-heading">{{this.name}}</span>
-                            {{/if}}
-                        </li>
-                        {{/each}}
-                    </ul>
-                </div>
-                {{else}}
-                <ul class="sidebar-list" role="list">
-                    {{#each this.1}}
-                    <li>
-                        {{#if this.url}}
-                        <a href="{{root_path}}{{this.url}}" class="sidebar-link{{#if this.active}} active{{/if}}" {{#if this.active}}aria-current="page"{{/if}}>{{this.name}}</a>
-                        {{else}}
-                        <span class="sidebar-heading">{{this.name}}</span>
-                        {{/if}}
-                    </li>
-                    {{/each}}
-                </ul>
-                {{/if}}
-                {{/each}}
-            </nav>
-            
-            <!-- Sidebar footer -->
+    <div class="layout">
+        <aside class="sidebar" id="sidebar" role="navigation" aria-label="Sommaire">
+            <nav class="sidebar-nav" aria-label="Sections"></nav>
             <div class="sidebar-footer">
-                <div class="sidebar-links">
-                    <a href="{{book.git_repository_url}}/issues" target="_blank" rel="noopener noreferrer">Report Issue</a>
-                    <a href="{{book.git_repository_url}}/discussions" target="_blank" rel="noopener noreferrer">Discussions</a>
-                    <a href="https://discord.gg/fiverust" target="_blank" rel="noopener noreferrer">Discord</a>
-                </div>
-                <p class="sidebar-copyright">&copy; {{current_year}} FiveRust Contributors. MIT License.</p>
+                <a href="https://github.com/fiverust/fiverust/issues" target="_blank" rel="noopener" class="footer-link">Signaler un bug</a>
+                <a href="https://discord.gg/fiverust" target="_blank" rel="noopener" class="footer-link">Discord</a>
+                <a href="https://github.com/fiverust/fiverust/discussions" target="_blank" rel="noopener" class="footer-link">Discussions</a>
+                <p class="copyright">&copy; 2025 FiveRust Contributors. Licence MIT.</p>
             </div>
         </aside>
         
-        <!-- Sidebar overlay for mobile -->
         <div class="sidebar-overlay" aria-hidden="true"></div>
         
-        <!-- Main content -->
-        <main id="main-content" class="main-content" role="main">
-            <div class="content-container">
-                <!-- Page header -->
+        <main id="main-content" class="main" role="main">
+            <div class="main-inner">
                 {{#if page.title}}
                 <header class="page-header">
-                    <nav class="breadcrumbs" aria-label="Breadcrumb" role="navigation">
-                        <ol>
-                            <li><a href="{{root_path}}">Home</a></li>
-                            {{#each page.ancestors}}
-                            <li><a href="{{root_path}}{{this.url}}">{{this.name}}</a></li>
-                            {{/each}}
-                            <li aria-current="page">{{page.title}}</li>
-                        </ol>
-                    </nav>
                     <h1 class="page-title">{{page.title}}</h1>
-                    {{#if page.description}}
-                    <p class="page-description">{{page.description}}</p>
-                    {{/if}}
+                    {{#if page.description}}<p class="page-description">{{page.description}}</p>{{/if}}
                 </header>
                 {{/if}}
                 
-                <!-- Page content -->
-                <article class="page-content" id="page-content">
+                <article class="content" id="page-content">
                     {{{content}}}
                 </article>
                 
-                <!-- Page navigation -->
-                <nav class="page-nav" aria-label="Page navigation">
-                    {{#if page.previous}}
-                    <a href="{{root_path}}{{page.previous.url}}" class="page-nav-link page-nav-prev" rel="prev">
-                        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
-                        <span>
-                            <span class="page-nav-label">Previous</span>
-                            <span class="page-nav-title">{{page.previous.title}}</span>
-                        </span>
-                    </a>
-                    {{/if}}
-                    {{#if page.next}}
-                    <a href="{{root_path}}{{page.next.url}}" class="page-nav-link page-nav-next" rel="next">
-                        <span>
-                            <span class="page-nav-label">Next</span>
-                            <span class="page-nav-title">{{page.next.title}}</span>
-                        </span>
-                        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-                    </a>
-                    {{/if}}
+                <nav class="page-nav" aria-label="Navigation">
+                    {{#if prev_page}}<a href="{{prev_page.url}}" class="page-prev" rel="prev"><span class="page-nav-label">Précédent</span><span class="page-nav-title">{{prev_page.title}}</span></a>{{/if}}
+                    {{#if next_page}}<a href="{{next_page.url}}" class="page-next" rel="next"><span class="page-nav-label">Suivant</span><span class="page-nav-title">{{next_page.title}}</span></a>{{/if}}
                 </nav>
                 
-                <!-- Edit on GitHub -->
-                {{#if page.source_path}}
-                <div class="page-edit">
-                    <a href="{{book.git_repository_url}}/edit/main/{{page.source_path}}" target="_blank" rel="noopener noreferrer" class="edit-link">
-                        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-                        Edit this page on GitHub
-                    </a>
+                <div class="page-meta">
+                    <a href="https://github.com/fiverust/fiverust/edit/main/docs/src/{{page.path}}" target="_blank" rel="noopener" class="edit-link">Modifier cette page sur GitHub</a>
                 </div>
-                {{/if}}
             </div>
         </main>
     </div>
     
-    <!-- Footer -->
-    <footer class="site-footer" role="contentinfo">
-        <div class="footer-container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <svg class="brand-icon" aria-hidden="true" viewBox="0 0 32 32" width="32" height="32">
-                        <rect width="32" height="32" rx="6" fill="currentColor"/>
-                        <path d="M8 12h16M8 16h12M8 20h8" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
-                    </svg>
-                    <span>FiveRust</span>
-                    <p>A FiveM-compatible multiplayer platform for GTA V written in Rust.</p>
+    <footer class="footer" role="contentinfo">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <svg class="brand-icon" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+                    <rect width="32" height="32" rx="8" fill="currentColor"/>
+                    <path d="M8 11h16M8 16h12M8 21h8" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+                <div>
+                    <strong>FiveRust</strong>
+                    <p>Plateforme multijoueur FiveM-compatible pour GTA V, écrite en Rust.</p>
                 </div>
-                <nav class="footer-nav" aria-label="Footer navigation">
-                    <div class="footer-nav-group">
-                        <h4>Documentation</h4>
-                        <ul>
-                            <li><a href="{{root_path}}getting-started/">Getting Started</a></li>
-                            <li><a href="{{root_path}}server/">Server</a></li>
-                            <li><a href="{{root_path}}client/">Client</a></li>
-                            <li><a href="{{root_path}}scripting/">Scripting</a></li>
-                            <li><a href="{{root_path}}api/">API Reference</a></li>
-                        </ul>
-                    </div>
-                    <div class="footer-nav-group">
-                        <h4>Resources</h4>
-                        <ul>
-                            <li><a href="{{root_path}}resources/">Resource System</a></li>
-                            <li><a href="{{root_path}}rust-sdk/">Rust SDK</a></li>
-                            <li><a href="{{root_path}}cli/">CLI Reference</a></li>
-                            <li><a href="{{root_path}}migration/">Migration Guide</a></li>
-                            <li><a href="{{root_path}}faq.html">FAQ</a></li>
-                        </ul>
-                    </div>
-                    <div class="footer-nav-group">
-                        <h4>Community</h4>
-                        <ul>
-                            <li><a href="https://github.com/fiverust/fiverust" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-                            <li><a href="https://discord.gg/fiverust" target="_blank" rel="noopener noreferrer">Discord</a></li>
-                            <li><a href="{{book.git_repository_url}}/discussions" target="_blank" rel="noopener noreferrer">Discussions</a></li>
-                            <li><a href="{{book.git_repository_url}}/issues" target="_blank" rel="noopener noreferrer">Issue Tracker</a></li>
-                        </ul>
-                    </div>
-                    <div class="footer-nav-group">
-                        <h4>Legal</h4>
-                        <ul>
-                            <li><a href="{{book.git_repository_url}}/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a></li>
-                            <li><a href="{{book.git_repository_url}}/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener noreferrer">Code of Conduct</a></li>
-                            <li><a href="{{book.git_repository_url}}/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security Policy</a></li>
-                        </ul>
-                    </div>
-                </nav>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; {{current_year}} FiveRust Contributors. Licensed under MIT.</p>
-                <p class="footer-built">Built with <a href="https://rust-lang.github.io/mdBook/" target="_blank" rel="noopener noreferrer">mdBook</a> and ❤️ in Rust.</p>
-            </div>
+            <nav class="footer-nav" aria-label="Liens">
+                <div><h4>Documentation</h4><ul><li><a href="{{root_path}}getting-started/">Démarrage rapide</a></li><li><a href="{{root_path}}server/">Serveur</a></li><li><a href="{{root_path}}client/">Client</a></li><li><a href="{{root_path}}scripting/">Scripting</a></li><li><a href="{{root_path}}rust-sdk/">Rust SDK</a></li><li><a href="{{root_path}}api/">Référence API</a></li></ul></div>
+                <div><h4>Ressources</h4><ul><li><a href="{{root_path}}resources/">Système de ressources</a></li><li><a href="{{root_path}}cli/">CLI</a></li><li><a href="{{root_path}}migration/">Migration</a></li><li><a href="{{root_path}}faq.html">FAQ</a></li><li><a href="{{root_path}}changelog.html">Changelog</a></li></ul></div>
+                <div><h4>Communauté</h4><ul><li><a href="https://github.com/fiverust/fiverust" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://discord.gg/fiverust" target="_blank" rel="noopener">Discord</a></li><li><a href="https://github.com/fiverust/fiverust/discussions" target="_blank" rel="noopener">Discussions</a></li><li><a href="https://github.com/fiverust/fiverust/issues" target="_blank" rel="noopener">Issues</a></li></ul></div>
+                <div><h4>Légal</h4><ul><li><a href="https://github.com/fiverust/fiverust/blob/main/LICENSE" target="_blank" rel="noopener">Licence MIT</a></li><li><a href="https://github.com/fiverust/fiverust/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener">Code de conduite</a></li><li><a href="https://github.com/fiverust/fiverust/blob/main/SECURITY.md" target="_blank" rel="noopener">Politique sécurité</a></li></ul></div>
+            </nav>
+        </div>
+        <div class="footer-bottom">
+            <p>Construit avec <a href="https://rust-lang.github.io/mdBook/" target="_blank" rel="noopener">mdBook</a> et ❤️ en Rust.</p>
         </div>
     </footer>
     
-    <!-- Scripts -->
     <script src="{{root_path}}elasticlunr.min.js"></script>
     <script src="{{root_path}}mark.min.js"></script>
     <script src="{{root_path}}searchindex.js"></script>
     <script src="{{root_path}}search.js"></script>
     <script src="{{root_path}}clipboard.min.js"></script>
     <script src="{{root_path}}theme.js"></script>
-    
-    {{#each book.extra.scripts}}
-    <script src="{{root_path}}{{this}}"></script>
-    {{/each}}
-    
     <script>
-        // Initialize theme
         (function() {
-            const savedTheme = localStorage.getItem('theme');
+            const saved = localStorage.getItem('theme');
             const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+            const theme = saved || (prefersDark ? 'dark' : 'light');
             document.documentElement.setAttribute('data-theme', theme);
             document.body.classList.add('theme-' + theme);
         })();
