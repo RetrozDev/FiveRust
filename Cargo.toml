@@ -7,6 +7,7 @@ members = [
     "scripting-runtime",
     "networking",
     "rust-sdk",
+    "fiverust-macros",
     "cli",
 ]
 exclude = ["examples/*", "tools/*", "docs/*"]

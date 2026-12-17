@@ -17,7 +17,7 @@ git-repository-icon = "fa-github"
 edit-url-template = "https://github.com/RetrozDev/FiveRust/edit/main/docs/src/{path}"
 default-theme = "light"
 preferred-dark-theme = "coal"
-additional-css = ["css/components.css"]
+additional-css = ["components.css"]
 additional-js = ["js/fiverust.js"]
 
 [output.html.fold]
