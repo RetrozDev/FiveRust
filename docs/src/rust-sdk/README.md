@@ -1,4 +1,4 @@
-# Rust SDK
+﻿# Rust SDK
 
 Native Rust development for FiveRust with type-safe APIs, async/await, and zero-cost abstractions.
 
@@ -50,13 +50,13 @@ async fn main() -> Result<()> {
 
 ## Sections
 
-- [Getting Started](getting-started.md) — Setup, project structure
-- [Macros](macros.md) — `#[resource_main]`, `#[command]`, `#[event]`
-- [Entity Component System](ecs.md) — Bevy ECS integration
-- [Async Patterns](async.md) — Tokio, streams, channels
-- [NUI Bridge](nui.md) — Type-safe UI communication
-- [Networking](networking.md) — RPC, entity sync
-- [Database](database.md) — SQLx, migrations
+- [Getting Started](getting-started.md) ??? Setup, project structure
+- [Macros](macros.md) ??? `#[resource_main]`, `#[command]`, `#[event]`
+- [Entity Component System](ecs.md) ??? Bevy ECS integration
+- [Async Patterns](async.md) ??? Tokio, streams, channels
+- [NUI Bridge](nui.md) ??? Type-safe UI communication
+- [Networking](networking.md) ??? RPC, entity sync
+- [Database](database.md) ??? SQLx, migrations
 
 ## Why Rust?
 

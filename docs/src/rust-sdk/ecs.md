@@ -1,3 +1,3 @@
-# Entity Component System
+﻿# Entity Component System
 
 *Content coming soon.*

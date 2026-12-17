@@ -1,4 +1,4 @@
-# Project Structure
+﻿# Project Structure
 
 Understand the generated FiveRust project layout.
 
@@ -6,42 +6,42 @@ Understand the generated FiveRust project layout.
 
 ```
 my-resource/
-├── Cargo.toml              # Workspace & dependencies
-├── fxmanifest.lua          # FiveM-compatible manifest (required)
-├── resource.toml           # FiveRust extended manifest
-├── client/                 # Client-side scripts
-│   ├── main.lua
-│   └── ...
-├── server/                 # Server-side scripts
-│   ├── main.lua
-│   └── ...
-├── shared/                 # Shared (client + server)
-│   └── utils.lua
-├── ui/                     # NUI (Web UI) assets
-│   ├── index.html
-│   ├── styles.css
-│   └── app.js
-├── data/                   # Game data files
-│   ├── vehicles.meta
-│   └── handling.meta
-├── config/                 # Configuration files
-│   └── config.lua
-├── stream/                 # Streamed assets (auto-sent to clients)
-│   ├── *.yft, *.ydr, .awc
-│   └── ...
-├── tests/                  # Test files
-│   ├── test_client.lua
-│   └── test_server.lua
-├── locales/                # Translations
-│   ├── en.json
-│   └── fr.json
-└── target/                 # Build output (gitignored)
-    └── debug/release/
+????????? Cargo.toml              # Workspace & dependencies
+????????? fxmanifest.lua          # FiveM-compatible manifest (required)
+????????? resource.toml           # FiveRust extended manifest
+????????? client/                 # Client-side scripts
+???   ????????? main.lua
+???   ????????? ...
+????????? server/                 # Server-side scripts
+???   ????????? main.lua
+???   ????????? ...
+????????? shared/                 # Shared (client + server)
+???   ????????? utils.lua
+????????? ui/                     # NUI (Web UI) assets
+???   ????????? index.html
+???   ????????? styles.css
+???   ????????? app.js
+????????? data/                   # Game data files
+???   ????????? vehicles.meta
+???   ????????? handling.meta
+????????? config/                 # Configuration files
+???   ????????? config.lua
+????????? stream/                 # Streamed assets (auto-sent to clients)
+???   ????????? *.yft, *.ydr, .awc
+???   ????????? ...
+????????? tests/                  # Test files
+???   ????????? test_client.lua
+???   ????????? test_server.lua
+????????? locales/                # Translations
+???   ????????? en.json
+???   ????????? fr.json
+????????? target/                 # Build output (gitignored)
+    ????????? debug/release/
 ```
 
 ## File Purposes
 
-### `Cargo.toml` — Rust Workspace
+### `Cargo.toml` ??? Rust Workspace
 
 ```toml
 [package]
@@ -61,7 +61,7 @@ crate-type = ["cdylib", "rlib"]
 name = "my_resource"
 ```
 
-### `fxmanifest.lua` — FiveM Compatibility
+### `fxmanifest.lua` ??? FiveM Compatibility
 
 ```lua
 fx_version 'cerulean'
@@ -104,7 +104,7 @@ data_file 'VEHICLE_METADATA_FILE' 'data/vehicles.meta'
 data_file 'HANDLING_FILE' 'data/handling.meta'
 ```
 
-### `resource.toml` — FiveRust Extensions
+### `resource.toml` ??? FiveRust Extensions
 
 ```toml
 [resource]
@@ -145,7 +145,7 @@ dev_server = "http://localhost:5173"
 
 ## Directory Details
 
-### `client/` — Client-Side Only
+### `client/` ??? Client-Side Only
 
 Scripts running on player's game client:
 - Native invocation
@@ -165,7 +165,7 @@ AddEventHandler('my-resource:client:notify', function(message)
 end)
 ```
 
-### `server/` — Server-Side Only
+### `server/` ??? Server-Side Only
 
 Scripts running on the game server:
 - Database operations
@@ -186,7 +186,7 @@ AddEventHandler('my-resource:server:savePosition', function(coords)
 end)
 ```
 
-### `shared/` — Shared Code
+### `shared/` ??? Shared Code
 
 Code running on both client and server:
 - Utilities
@@ -210,24 +210,24 @@ end
 return Utils
 ```
 
-### `ui/` — NUI (React/Vue/Svelte/Vanilla)
+### `ui/` ??? NUI (React/Vue/Svelte/Vanilla)
 
 Web-based UI using CEF (Chromium Embedded Framework):
 
 ```
 ui/
-├── index.html          # Entry point
-├── styles.css          # Styles
-├── app.js              # Vanilla JS entry
-├── components/         # Vue/React/Svelte components
-├── stores/             # State management
-└── assets/             # Images, fonts
+????????? index.html          # Entry point
+????????? styles.css          # Styles
+????????? app.js              # Vanilla JS entry
+????????? components/         # Vue/React/Svelte components
+????????? stores/             # State management
+????????? assets/             # Images, fonts
 ```
 
 **Communication:**
 
 ```javascript
-// ui/app.js (Client → Lua)
+// ui/app.js (Client ??? Lua)
 window.addEventListener('message', (event) => {
     const { action, data } = event.data;
     if (action === 'openMenu') openMenu(data);
@@ -245,15 +245,15 @@ RegisterNUICallback('closeMenu', (data, cb) => {
 })
 ```
 
-### `data/` — Game Data Files
+### `data/` ??? Game Data Files
 
 GTA V meta files for vehicles, weapons, handling:
-- `vehicles.meta` — Vehicle definitions
-- `handling.meta` — Physics handling
-- `weapons.meta` — Weapon stats
-- `shop_controller.meta` — Shop items
+- `vehicles.meta` ??? Vehicle definitions
+- `handling.meta` ??? Physics handling
+- `weapons.meta` ??? Weapon stats
+- `shop_controller.meta` ??? Shop items
 
-### `stream/` — Streamed Assets
+### `stream/` ??? Streamed Assets
 
 Assets automatically downloaded by clients:
 - Models (`.yft`, `.ydr`)
@@ -263,7 +263,7 @@ Assets automatically downloaded by clients:
 
 **Naming convention:** `stream/<resource_name>_<asset>.<ext>`
 
-### `config/` — Configuration
+### `config/` ??? Configuration
 
 ```lua
 -- config/config.lua
@@ -292,7 +292,7 @@ Config = {
 }
 ```
 
-### `locales/` — Translations
+### `locales/` ??? Translations
 
 ```json
 // locales/en.json
@@ -326,10 +326,10 @@ Config = {
 
 ```
 target/
-├── debug/
-│   └── my_resource.dll/so      # Development build
-└── release/
-    └── my_resource.dll/so      # Production build
+????????? debug/
+???   ????????? my_resource.dll/so      # Development build
+????????? release/
+    ????????? my_resource.dll/so      # Production build
 ```
 
 ## .gitignore
@@ -361,6 +361,6 @@ config/local.lua
 
 ## Next Steps
 
-- [Configuration](./configuration.md) — Configure your resource
-- [Resources Guide](../resources/README.md) — Manifest, lifecycle, dependencies
-- [Scripting Guide](../scripting/README.md) — Lua, JS, Rust, C#
+- [Configuration](./configuration.md) ??? Configure your resource
+- [Resources Guide](../resources/README.md) ??? Manifest, lifecycle, dependencies
+- [Scripting Guide](../scripting/README.md) ??? Lua, JS, Rust, C#

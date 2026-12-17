@@ -1,3 +1,3 @@
-# Lua (Luau)
+﻿# Lua (Luau)
 
 *Content coming soon.*

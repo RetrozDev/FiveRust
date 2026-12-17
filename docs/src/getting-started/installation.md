@@ -1,4 +1,4 @@
-# Installation
+﻿# Installation
 
 Install the FiveRust CLI tool and set up your development environment.
 
@@ -84,7 +84,7 @@ sudo dnf install -y \
    ```
 
 3. Enable **Developer Mode**:
-   Settings → Privacy & Security → For developers → Developer Mode
+   Settings ??? Privacy & Security ??? For developers ??? Developer Mode
 
 ## Verify Installation
 
@@ -93,11 +93,11 @@ sudo dnf install -y \
 fiverust doctor
 
 # Expected output:
-# ✓ Rust toolchain: 1.75.0
-# ✓ Cargo: 1.75.0
-# ✓ Target: x86_64-pc-windows-msvc / x86_64-unknown-linux-gnu
-# ✓ System deps: OK
-# ✓ GTA V: Found (Steam)
+# ??? Rust toolchain: 1.75.0
+# ??? Cargo: 1.75.0
+# ??? Target: x86_64-pc-windows-msvc / x86_64-unknown-linux-gnu
+# ??? System deps: OK
+# ??? GTA V: Found (Steam)
 ```
 
 ## Shell Completion

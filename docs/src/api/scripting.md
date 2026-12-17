@@ -1,3 +1,3 @@
-# Scripting API
+﻿# Scripting API
 
 *Content coming soon.*

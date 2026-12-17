@@ -1,26 +1,26 @@
-# API Reference
+﻿# API Reference
 
 Complete API documentation for FiveRust.
 
 ## Server API
 
-See [Server API](server.md) — Resource management, player handling, events, commands.
+See [Server API](server.md) ??? Resource management, player handling, events, commands.
 
 ## Client API
 
-See [Client API](client.md) — NUI, natives, game state, local player.
+See [Client API](client.md) ??? NUI, natives, game state, local player.
 
 ## Resource API
 
-See [Resource API](resource.md) — Manifest, lifecycle, dependencies, exports.
+See [Resource API](resource.md) ??? Manifest, lifecycle, dependencies, exports.
 
 ## Scripting API
 
-See [Scripting API](scripting.md) — Cross-language globals, events, callbacks.
+See [Scripting API](scripting.md) ??? Cross-language globals, events, callbacks.
 
 ## Networking API
 
-See [Networking API](networking.md) — RPC, entity sync, voice, packets.
+See [Networking API](networking.md) ??? RPC, entity sync, voice, packets.
 
 ## Quick Links
 

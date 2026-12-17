@@ -1,3 +1,3 @@
-# From Lua
+﻿# From Lua
 
 *Content coming soon.*

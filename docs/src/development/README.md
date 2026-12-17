@@ -1,4 +1,4 @@
-# Development
+﻿# Development
 
 Guidelines and tools for contributing to FiveRust.
 
@@ -45,12 +45,12 @@ FiveRust follows a modular architecture:
 
 ```
 fiverust/
-├── fiverust-server/      # Core server
-├── fiverust-client/      # Client injection
-├── fiverust-sdk/         # Rust SDK
-├── fiverust-cli/         # CLI tool
-├── fiverust-common/      # Shared types
-└── resources/            # Built-in resources
+????????? fiverust-server/      # Core server
+????????? fiverust-client/      # Client injection
+????????? fiverust-sdk/         # Rust SDK
+????????? fiverust-cli/         # CLI tool
+????????? fiverust-common/      # Shared types
+????????? resources/            # Built-in resources
 ```
 
 ## Sections

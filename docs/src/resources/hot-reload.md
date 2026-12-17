@@ -1,3 +1,3 @@
-# Hot Reload
+﻿# Hot Reload
 
 *Content coming soon.*

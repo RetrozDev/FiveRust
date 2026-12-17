@@ -1,4 +1,4 @@
-# Getting Started
+﻿# Getting Started
 
 Welcome to FiveRust! This guide will help you install FiveRust, create your first project, and understand the project structure.
 

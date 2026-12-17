@@ -1,10 +1,10 @@
-# Configuration
+﻿# Configuration
 
 Configure FiveRust server, client, and resources.
 
 ## Server Configuration
 
-### `server.toml` — Main Server Config
+### `server.toml` ??? Main Server Config
 
 ```toml
 # server.toml
@@ -89,7 +89,7 @@ export RUST_BACKTRACE=1
 
 ## Client Configuration
 
-### `client.toml` — Client Config
+### `client.toml` ??? Client Config
 
 ```toml
 # client.toml
@@ -138,7 +138,7 @@ report_suspicious = true
 
 ## Resource Configuration
 
-### `resource.toml` — Per-Resource Config
+### `resource.toml` ??? Per-Resource Config
 
 ```toml
 [resource]

@@ -1,3 +1,3 @@
-# Anti-Cheat
+﻿# Anti-Cheat
 
 *Content coming soon.*

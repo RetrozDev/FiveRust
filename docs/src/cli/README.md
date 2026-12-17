@@ -1,4 +1,4 @@
-# CLI Tool
+﻿# CLI Tool
 
 The FiveRust CLI (`fiverust`) is your primary tool for creating, building, and managing FiveRust resources and servers.
 
@@ -66,6 +66,6 @@ port = 30120
 
 ## Sections
 
-- [Commands](commands.md) — Full command reference
-- [Templates](templates.md) — Project templates
-- [Configuration](configuration.md) — Config file options
+- [Commands](commands.md) ??? Full command reference
+- [Templates](templates.md) ??? Project templates
+- [Configuration](configuration.md) ??? Config file options

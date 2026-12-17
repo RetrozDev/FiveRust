@@ -1,10 +1,10 @@
-# Resource System
+﻿# Resource System
 
 FiveRust's resource system is fully compatible with FiveM's `fxmanifest.lua` and extends it with `resource.toml` for advanced features.
 
 ## Manifest Files
 
-### `fxmanifest.lua` — FiveM Compatibility
+### `fxmanifest.lua` ??? FiveM Compatibility
 
 ```lua
 fx_version 'cerulean'
@@ -70,7 +70,7 @@ dependencies {
 }
 ```
 
-### `resource.toml` — FiveRust Extensions
+### `resource.toml` ??? FiveRust Extensions
 
 ```toml
 [resource]
@@ -92,7 +92,7 @@ build_script = "build.rs"
 features = ["database", "nui", "voice"]
 
 [dependencies]
-# Load order: required → optional → this resource
+# Load order: required ??? optional ??? this resource
 required = [
     "fiverust-core",        # Core APIs
     "fiverust-database",    # Database access
@@ -175,25 +175,25 @@ preload = [
 ## Resource Lifecycle
 
 ```
-LOAD → PARSE MANIFEST → VALIDATE → RESOLVE DEPS → INIT → START
-                                            │
-                                            ▼
-                                    ┌───────────────┐
-                                    │  RUNNING      │
-                                    │  (hot reload) │
-                                    └───────┬───────┘
-                                            │
-                                    STOP → CLEANUP → UNLOAD
+LOAD ??? PARSE MANIFEST ??? VALIDATE ??? RESOLVE DEPS ??? INIT ??? START
+                                            ???
+                                            ???
+                                    ???????????????????????????????????????????????????
+                                    ???  RUNNING      ???
+                                    ???  (hot reload) ???
+                                    ???????????????????????????????????????????????????
+                                            ???
+                                    STOP ??? CLEANUP ??? UNLOAD
 ```
 
 ### Events
 
 | Event | Server | Client | Description |
 |-------|--------|--------|-------------|
-| `onResourceStart` | ✓ | ✓ | Resource started |
-| `onResourceStop` | ✓ | ✓ | Resource stopping |
-| `onClientResourceStart` | | ✓ | Client-side start |
-| `onClientResourceStop` | | ✓ | Client-side stop |
+| `onResourceStart` | ??? | ??? | Resource started |
+| `onResourceStop` | ??? | ??? | Resource stopping |
+| `onClientResourceStart` | | ??? | Client-side start |
+| `onClientResourceStop` | | ??? | Client-side stop |
 
 ```lua
 -- Server
@@ -216,9 +216,9 @@ end)
 
 ### Load Order
 
-1. **Required** — Loaded first, must exist
-2. **Optional** — Loaded if present
-3. **This resource** — Loaded last
+1. **Required** ??? Loaded first, must exist
+2. **Optional** ??? Loaded if present
+3. **This resource** ??? Loaded last
 
 ### Circular Dependency Detection
 
@@ -248,12 +248,12 @@ fiverust reload my-resource
 
 ### What Reloads
 
-- ✅ Lua/JS scripts
-- ✅ NUI assets (HTML/CSS/JS)
-- ✅ Config files
-- ✅ Data files
-- ❌ Rust native code (requires rebuild)
-- ❌ Streamed assets (requires restart)
+- ??? Lua/JS scripts
+- ??? NUI assets (HTML/CSS/JS)
+- ??? Config files
+- ??? Data files
+- ??? Rust native code (requires rebuild)
+- ??? Streamed assets (requires restart)
 
 ## Asset Streaming
 
@@ -368,18 +368,18 @@ fiverust install fiverust/inventory@1.0.0
 1. **Use `resource.toml`** for FiveRust features
 2. **Keep `fxmanifest.lua`** for FiveM compatibility
 3. **Declare all dependencies** explicitly
-4. **Use permissions** — principle of least privilege
-5. **Version your resources** — semantic versioning
+4. **Use permissions** ??? Principle of least privilege
+5. **Version your resources** ??? Semantic versioning
 6. **Test hot reload** during development
 7. **Generate asset manifests** for production
 8. **Write lifecycle hooks** for cleanup
 
 ## Next Steps
 
-- [Manifest Reference](./manifest.md) — Complete field reference
-- [Lifecycle](./lifecycle.md) — Detailed lifecycle events
-- [Dependencies](./dependencies.md) — Dependency resolution
-- [Hot Reload](./hot-reload.md) — Hot reload internals
-- [Assets](./assets.md) — Asset streaming deep dive
-- [Permissions](./permissions.md) — ACL system
-- [Examples](./examples.md) — Real-world examples
+- [Manifest Reference](./manifest.md) ??? Complete field reference
+- [Lifecycle](./lifecycle.md) ??? Detailed lifecycle events
+- [Dependencies](./dependencies.md) ??? Dependency resolution
+- [Hot Reload](./hot-reload.md) ??? Hot reload internals
+- [Assets](./assets.md) ??? Asset streaming deep dive
+- [Permissions](./permissions.md) ??? ACL system
+- [Examples](./examples.md) ??? Real-world examples

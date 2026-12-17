@@ -1,3 +1,3 @@
-# JavaScript (Boa)
+﻿# JavaScript (Boa)
 
 *Content coming soon.*

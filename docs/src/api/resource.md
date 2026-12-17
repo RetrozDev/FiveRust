@@ -1,3 +1,3 @@
-# Resource API
+﻿# Resource API
 
 *Content coming soon.*

@@ -1,3 +1,3 @@
-# Dependencies
+﻿# Dependencies
 
 *Content coming soon.*

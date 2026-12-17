@@ -1,3 +1,3 @@
-# Contributing
+﻿# Contributing
 
 *Content coming soon.*

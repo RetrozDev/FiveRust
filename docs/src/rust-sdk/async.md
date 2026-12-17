@@ -1,3 +1,3 @@
-# Async Patterns
+﻿# Async Patterns
 
 *Content coming soon.*

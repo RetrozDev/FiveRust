@@ -1,3 +1,3 @@
-# C# Support
+﻿# C# Support
 
 *Content coming soon.*

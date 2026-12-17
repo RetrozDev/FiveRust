@@ -1,3 +1,3 @@
-# Example Resources
+﻿# Example Resources
 
 *Content coming soon.*

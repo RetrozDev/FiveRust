@@ -1,4 +1,4 @@
-# Scripting Guide
+﻿# Scripting Guide
 
 FiveRust supports multiple scripting languages: **Lua (Luau)**, **JavaScript (Boa)**, **Rust**, and **C#**.
 
@@ -54,13 +54,13 @@ async fn main() -> Result<()> {
 
 ## Sections
 
-- [Lua (Luau)](lua.md) — Luau syntax, APIs, patterns
-- [JavaScript (Boa)](javascript.md) — ES2022, Boa specifics
-- [Rust SDK](rust.md) — Native development
-- [C# Support](csharp.md) — .NET integration
-- [Native API](native-api.md) — Cross-language native calls
-- [Events & Callbacks](events.md) — Event system
-- [NUI Integration](nui.md) — UI communication
+- [Lua (Luau)](lua.md) ??? Luau syntax, APIs, patterns
+- [JavaScript (Boa)](javascript.md) ??? ES2022, Boa specifics
+- [Rust SDK](rust.md) ??? Native development
+- [C# Support](csharp.md) ??? .NET integration
+- [Native API](native-api.md) ??? Cross-language native calls
+- [Events & Callbacks](events.md) ??? Event system
+- [NUI Integration](nui.md) ??? UI communication
 
 ## Choosing a Language
 

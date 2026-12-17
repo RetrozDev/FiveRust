@@ -1,3 +1,3 @@
-# Client Architecture
+﻿# Client Architecture
 
 *Content coming soon.*

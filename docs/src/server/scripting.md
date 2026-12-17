@@ -1,3 +1,3 @@
-# Server Scripting
+﻿# Server Scripting
 
 *Content coming soon.*

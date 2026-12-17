@@ -1,3 +1,3 @@
-# Entity Sync
+﻿# Entity Sync
 
 *Content coming soon.*

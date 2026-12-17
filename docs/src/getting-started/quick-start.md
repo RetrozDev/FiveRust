@@ -1,4 +1,4 @@
-# Quick Start
+﻿# Quick Start
 
 Create and run your first FiveRust project in 5 minutes.
 
@@ -19,27 +19,27 @@ fiverust new my-esx-server --template esx-like
 
 ```
 my-first-resource/
-├── Cargo.toml              # Rust workspace config
-├── fxmanifest.lua          # FiveM-compatible manifest
-├── resource.toml           # FiveRust extended manifest
-├── client/
-│   └── main.lua            # Client-side Lua script
-├── server/
-│   └── main.lua            # Server-side Lua script
-├── shared/
-│   └── utils.lua           # Shared utilities
-├── ui/
-│   ├── index.html          # NUI HTML
-│   ├── styles.css          # NUI styles
-│   └── app.js              # NUI JavaScript
-├── data/
-│   ├── vehicles.meta       # Vehicle data
-│   └── handling.meta       # Handling data
-├── config/
-│   └── config.lua          # Resource configuration
-└── tests/
-    ├── test_client.lua
-    └── test_server.lua
+????????? Cargo.toml              # Rust workspace config
+????????? fxmanifest.lua          # FiveM-compatible manifest
+????????? resource.toml           # FiveRust extended manifest
+????????? client/
+???   ????????? main.lua            # Client-side Lua script
+????????? server/
+???   ????????? main.lua            # Server-side Lua script
+????????? shared/
+???   ????????? utils.lua           # Shared utilities
+????????? ui/
+???   ????????? index.html          # NUI HTML
+???   ????????? styles.css          # NUI styles
+???   ????????? app.js              # NUI JavaScript
+????????? data/
+???   ????????? vehicles.meta       # Vehicle data
+???   ????????? handling.meta       # Handling data
+????????? config/
+???   ????????? config.lua          # Resource configuration
+????????? tests/
+    ????????? test_client.lua
+    ????????? test_server.lua
 ```
 
 ## Build the Resource
@@ -103,7 +103,7 @@ RegisterCommand('hello', function()
 end, false)
 ```
 
-Save the file — the resource **hot-reloads instantly**. Type `/hello` in game chat.
+Save the file ??? The resource **hot-reloads instantly**. Type `/hello` in game chat.
 
 ## Package for Distribution
 
@@ -127,10 +127,10 @@ fiverust publish
 
 ## Next Steps
 
-- [Project Structure](./project-structure.md) — Understand the generated files
-- [Configuration](./configuration.md) — Configure your resource
-- [Scripting Guide](../scripting/README.md) — Learn Lua, JS, and Rust scripting
-- [CLI Reference](../cli/README.md) — All available commands
+- [Project Structure](./project-structure.md) ??? Understand the generated files
+- [Configuration](./configuration.md) ??? Configure your resource
+- [Scripting Guide](../scripting/README.md) ??? Learn Lua, JS, and Rust scripting
+- [CLI Reference](../cli/README.md) ??? All available commands
 
 ## Common Issues
 

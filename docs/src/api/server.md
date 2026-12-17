@@ -1,3 +1,3 @@
-# Server API
+﻿# Server API
 
 *Content coming soon.*
