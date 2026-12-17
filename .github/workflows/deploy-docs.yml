@@ -52,6 +52,8 @@ jobs:
         run: |
           cd docs
           mdbook build
+          # Ensure theme static assets are copied
+          cp -r theme/static/* build/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
