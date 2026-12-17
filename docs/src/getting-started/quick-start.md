@@ -140,3 +140,4 @@ fiverust publish
 | Hot reload not working | Ensure `fiverust dev` is running |
 | Build fails | Run `fiverust doctor` to check setup |
 | Client won't connect | Verify firewall allows port 30120 |
+

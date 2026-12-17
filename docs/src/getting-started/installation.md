@@ -172,3 +172,4 @@ export FIVERRUST_GTA_PATH="/custom/path/to/GTA V"
 ## Next Steps
 
 Continue to [Quick Start](./quick-start.md) to create your first FiveRust project.
+

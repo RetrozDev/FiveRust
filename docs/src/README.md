@@ -8,7 +8,7 @@
     <h1>The GTA V multiplayer platform, rewritten in Rust</h1>
     <p class="hero-subtitle">FiveRust is a drop-in replacement for FiveM (FXServer + client), built from scratch in Rust for performance, memory safety, and modern developer experience.</p>
     <div class="hero-actions">
-        <a href="getting-started/" class="btn btn-primary">Get Started →</a>
+        <a href="getting-started/" class="btn btn-primary">Get Started ?</a>
         <a href="https://github.com/fiverust/fiverust" class="btn btn-secondary" target="_blank" rel="noopener">GitHub</a>
     </div>
 </div>
@@ -24,7 +24,7 @@
 <tr><td>Primary Language</td><td>C++ / C#</td><td class="better"><strong>Rust</strong></td></tr>
 <tr><td>Memory Safety</td><td>Manual</td><td class="yes"><strong>Guaranteed</strong></td></tr>
 <tr><td>Concurrency</td><td>Thread-per-request</td><td class="yes"><strong>Native async/await</strong></td></tr>
-<tr><td>Performance</td><td>Good</td><td class="better"><strong>2-5× faster</strong></td></tr>
+<tr><td>Performance</td><td>Good</td><td class="better"><strong>2-5? Faster</strong></td></tr>
 <tr><td>Type Safety</td><td>Partial</td><td class="yes"><strong>Complete</strong></td></tr>
 <tr><td>Hot Reload</td><td>Limited</td><td class="yes"><strong>Complete (all languages)</strong></td></tr>
 <tr><td>Observability</td><td>Basic</td><td class="yes"><strong>Built-in (metrics, tracing)</strong></td></tr>
@@ -126,12 +126,12 @@ cd my-server && fiverust dev
 
 ```
 fiverust/
-├── fiverust-server/      # Core server (Rust, Tokio)
-├── fiverust-client/      # GTA V injection, hooking, NUI
-├── fiverust-sdk/         # Rust SDK (macros, ECS, NUI)
-├── fiverust-cli/         # Cargo-style CLI
-├── fiverust-common/      # Shared types, protocol
-└── resources/            # Built-in resources
+??? fiverust-server/      # Core server (Rust, Tokio)
+??? fiverust-client/      # GTA V injection, hooking, NUI
+??? fiverust-sdk/         # Rust SDK (macros, ECS, NUI)
+??? fiverust-cli/         # Cargo-style CLI
+??? fiverust-common/      # Shared types, protocol
+??? resources/            # Built-in resources
 ```
 
 ## Platforms
@@ -156,11 +156,11 @@ FiveRust is licensed under the **MIT License**. See [LICENSE](https://github.com
 ---
 
 <div class="admonition tip">
-<p class="admonition-title">💡 New to FiveRust?</p>
+<p class="admonition-title">?? New to FiveRust?</p>
 <p>Start with the <a href="getting-started/">Getting Started Guide</a> to install FiveRust and create your first resource in 5 minutes.</p>
 </div>
 
 <div class="admonition note">
-<p class="admonition-title">🔄 Migrating from FiveM?</p>
+<p class="admonition-title">?? Migrating from FiveM?</p>
 <p>Check the <a href="migration/">Migration Guide</a> to convert your existing resources without rewriting code.</p>
 </div>

@@ -115,3 +115,4 @@ fiverust run server
 ## Next Steps
 
 Start with [Architecture](./architecture.md) to understand the internals, then [Configuration](./configuration.md) to set up your server.
+

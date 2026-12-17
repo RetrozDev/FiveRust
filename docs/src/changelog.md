@@ -27,3 +27,4 @@ All notable changes to FiveRust are documented here.
 ---
 
 *See [GitHub Releases](https://github.com/RetrozDev/FiveRust/releases) for full history.*
+

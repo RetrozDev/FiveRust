@@ -72,3 +72,4 @@ let stats = rpc::call("get_player_stats", ()).await?;
 ## Next Steps
 
 Read [Protocol](protocol.md) for wire format details, or [Entity Sync](entity-sync.md) for game object replication.
+

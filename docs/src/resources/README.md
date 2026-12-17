@@ -383,3 +383,4 @@ fiverust install fiverust/inventory@1.0.0
 - [Assets](./assets.md) ??? Asset streaming deep dive
 - [Permissions](./permissions.md) ??? ACL system
 - [Examples](./examples.md) ??? Real-world examples
+

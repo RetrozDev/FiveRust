@@ -32,3 +32,4 @@ A: Yes, for Lua, JavaScript, and C#. Rust requires rebuild.
 
 **Q: Where do I report bugs?**
 A: [GitHub Issues](https://github.com/RetrozDev/FiveRust/issues)
+

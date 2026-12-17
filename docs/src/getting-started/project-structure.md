@@ -364,3 +364,4 @@ config/local.lua
 - [Configuration](./configuration.md) ??? Configure your resource
 - [Resources Guide](../resources/README.md) ??? Manifest, lifecycle, dependencies
 - [Scripting Guide](../scripting/README.md) ??? Lua, JS, Rust, C#
+
