@@ -2,9 +2,9 @@
 
 > **FiveM-compatible multiplayer platform for GTA V written entirely in Rust.**
 
-[![Crates.io](https://img.shields.io/crates/v/fiverust)](https://crates.io/crates/fiverust)
-[![Documentation](https://img.shields.io/docsrs/fiverust)](https://docs.rs/fiverust)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Rust](https://img.shields.io/badge/rust-1.75%2B-orange.svg)](https://www.rust-lang.org)
+[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-lightgrey.svg)](https://github.com/RetrozDev/FiveRust)
 [![Build Status](https://img.shields.io/github/actions/workflow/status/RetrozDev/FiveRust/ci.yml?branch=main)](https://github.com/RetrozDev/FiveRust/actions)
 
 ## Overview
