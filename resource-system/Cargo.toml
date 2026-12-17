@@ -1,0 +1,49 @@
+[package]
+name = "fiverust-resource"
+version = { workspace = true }
+edition = { workspace = true }
+license = { workspace = true }
+repository = { workspace = true }
+description = "FiveRust Resource System - Manifest, lifecycle, dependencies, hot-reload"
+
+[dependencies]
+# Workspace
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "time", "sync", "fs", "io-util"] }
+tracing = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+toml = { workspace = true }
+ron = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+parking_lot = { workspace = true }
+dashmap = { workspace = true }
+crossbeam = { workspace = true }
+flume = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
+config = { workspace = true }
+figment = { workspace = true }
+notify = { workspace = true }
+zstd = { workspace = true }
+lz4 = { workspace = true }
+clap = { workspace = true }
+indicatif = { workspace = true }
+console = { workspace = true }
+mlua = { workspace = true }
+boa = { workspace = true }
+bytes = { workspace = true }
+socket2 = { workspace = true }
+async-trait = { workspace = true }
+
+# Internal
+fiverust-scripting = { path = "../scripting-runtime" }
+fiverust-network = { path = "../networking" }
+fiverust-sdk = { path = "../rust-sdk" }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+pretty_assertions = { workspace = true }
+
+[build-dependencies]
+vergen = { workspace = true }
