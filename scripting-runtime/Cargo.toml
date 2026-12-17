@@ -1,0 +1,36 @@
+[package]
+name = "fiverust-scripting"
+version = { workspace = true }
+edition = { workspace = true }
+license = { workspace = true }
+repository = { workspace = true }
+description = "FiveRust Scripting Runtime - Lua (Luau), JavaScript (Boa), Rust, C#"
+
+[dependencies]
+# Workspace
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "time", "sync", "fs"] }
+tracing = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+parking_lot = { workspace = true }
+dashmap = { workspace = true }
+crossbeam = { workspace = true }
+flume = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
+mlua = { workspace = true }
+boa = { workspace = true }
+
+# Internal
+fiverust-resource = { path = "../resource-system" }
+fiverust-network = { path = "../networking" }
+fiverust-sdk = { path = "../rust-sdk" }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+pretty_assertions = { workspace = true }
+
+[build-dependencies]
+vergen = { workspace = true }

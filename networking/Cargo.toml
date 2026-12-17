@@ -1,0 +1,45 @@
+[package]
+name = "fiverust-network"
+version = { workspace = true }
+edition = { workspace = true }
+license = { workspace = true }
+repository = { workspace = true }
+description = "FiveRust Networking - RakNet-compatible protocol, entity sync, RPC, voice"
+
+[dependencies]
+# Workspace
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "time", "sync", "net", "io-util"] }
+tracing = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+bytes = { workspace = true }
+socket2 = { workspace = true }
+async-trait = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+parking_lot = { workspace = true }
+dashmap = { workspace = true }
+crossbeam = { workspace = true }
+flume = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
+config = { workspace = true }
+zstd = { workspace = true }
+lz4 = { workspace = true }
+ring = { workspace = true }
+rsa = { workspace = true }
+x25519-dalek = { workspace = true }
+ed25519-dalek = { workspace = true }
+sha2 = { workspace = true }
+blake3 = { workspace = true }
+clap = { workspace = true }
+
+# Internal
+fiverust-resource = { path = "../resource-system" }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+pretty_assertions = { workspace = true }
+
+[build-dependencies]
+vergen = { workspace = true }
