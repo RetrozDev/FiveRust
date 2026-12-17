@@ -1,0 +1,19 @@
+{
+  "name": "fiverust-docs",
+  "version": "0.1.0",
+  "description": "FiveRust Documentation",
+  "private": true,
+  "scripts": {
+    "build": "mdbook build",
+    "serve": "mdbook serve --open",
+    "watch": "mdbook watch",
+    "test": "mdbook test",
+    "clean": "rm -rf build"
+  },
+  "devDependencies": {
+    "@mermaid-js/mermaid-cli": "^10.9.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

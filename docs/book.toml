@@ -14,7 +14,7 @@ edition = "2021"
 curly-quotes = true
 mathjax = false
 no-section-label = false
-git-repository-url = "https://github.com/fiverust/fiverust"
+git-repository-url = "https://github.com/RetrozDev/FiveRust"
 git-repository-icon = "fa-github"
 favicon = "favicon.ico"
 default-theme = "light"
@@ -53,3 +53,27 @@ enable = true
 
 [preprocessor.uml]
 enable = true
+
+[preprocessor.mermaid]
+enable = true
+command = "mmdc"
+args = ["--theme", "neutral", "--backgroundColor", "transparent"]
+
+[preprocessor.api-doc]
+enable = true
+# Generate API docs from Rust doc comments
+rustdoc-args = ["--document-private-items"]
+# Paths to include (relative to book root)
+paths = [
+    "../server-core/src",
+    "../client-core/src",
+    "../resource-system/src",
+    "../networking/src",
+    "../scripting-runtime/src",
+    "../rust-sdk/src",
+    "../cli/src"
+]
+# Output directory
+output = "api"
+# Index page
+index = "api/README.md"
