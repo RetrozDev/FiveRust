@@ -52,8 +52,12 @@ jobs:
         run: |
           cd docs
           mdbook build
-          # Ensure theme static assets are copied
-          cp -r theme/static/* build/
+          # Ensure theme static assets are copied (new theme structure)
+          cp -r theme/css/* build/css/ 2>/dev/null || true
+          cp -r theme/js/* build/js/ 2>/dev/null || true
+          cp theme/head.hbs build/ 2>/dev/null || true
+          cp theme/favicon.svg build/ 2>/dev/null || true
+          cp theme/logo.svg build/ 2>/dev/null || true
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

@@ -1,16 +1,16 @@
 ﻿<div class="hero">
-  <span class="eyebrow"><span class="dot"></span>FiveM-compatible &middot; Written in Rust</span>
-  <h1>The GTA&nbsp;V multiplayer platform, <span class="grad">rewritten in Rust</span></h1>
+  <span class="eyebrow"><span class="dot"></span>FiveM-compatible ? Written in Rust</span>
+  <h1>The GTA?V multiplayer platform, <span class="grad">rewritten in Rust</span></h1>
   <p class="hero-subtitle">FiveRust is a drop-in replacement for FiveM (FXServer + client), built from scratch in Rust for performance, memory safety, and a modern developer experience.</p>
   <div class="hero-actions">
-    <a href="getting-started/index.html" class="btn btn-primary">Get started <span aria-hidden="true">&rarr;</span></a>
+    <a href="getting-started/index.html" class="btn btn-primary">Get started <span aria-hidden="true">?</span></a>
     <a href="https://github.com/RetrozDev/FiveRust" class="btn btn-secondary" target="_blank" rel="noopener">View on GitHub</a>
   </div>
   <div class="hero-install"><span class="prompt">$</span><code>cargo install fiverust-cli</code><button type="button">Copy</button></div>
   <ul class="hero-stats">
     <li><strong>4</strong><span>scripting languages</span></li>
-    <li><strong>2&ndash;5&times;</strong><span>faster than FiveM</span></li>
-    <li><strong>&lt;1s</strong><span>Rust hot reload</span></li>
+    <li><strong>2?5?</strong><span>faster than FiveM</span></li>
+    <li><strong><1s</strong><span>Rust hot reload</span></li>
     <li><strong>MIT</strong><span>open source</span></li>
   </ul>
 </div>
@@ -26,7 +26,7 @@
 <tr><td>Primary Language</td><td>C++ / C#</td><td class="better"><strong>Rust</strong></td></tr>
 <tr><td>Memory Safety</td><td>Manual</td><td class="yes"><strong>Guaranteed</strong></td></tr>
 <tr><td>Concurrency</td><td>Thread-per-request</td><td class="yes"><strong>Native async/await</strong></td></tr>
-<tr><td>Performance</td><td>Good</td><td class="better"><strong>2&ndash;5&times; Faster</strong></td></tr>
+<tr><td>Performance</td><td>Good</td><td class="better"><strong>2?5? Faster</strong></td></tr>
 <tr><td>Type Safety</td><td>Partial</td><td class="yes"><strong>Complete</strong></td></tr>
 <tr><td>Hot Reload</td><td>Limited</td><td class="yes"><strong>Complete (all languages)</strong></td></tr>
 <tr><td>Observability</td><td>Basic</td><td class="yes"><strong>Built-in (metrics, tracing)</strong></td></tr>
@@ -64,7 +64,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg>
     </div>
     <h3>Universal Hot Reload</h3>
-    <p>Instant hot reload for Lua, JS and C#. Rust via incremental compilation (&lt;1s).</p>
+    <p>Instant hot reload for Lua, JS and C#. Rust via incremental compilation (<1s).</p>
   </div>
   <div class="feature">
     <div class="feature-icon">
@@ -108,12 +108,12 @@ cd my-server && fiverust dev
 
 ```text
 fiverust/
-├── fiverust-server/      # Core server (Rust, Tokio)
-├── fiverust-client/      # GTA V injection, hooking, NUI
-├── fiverust-sdk/         # Rust SDK (macros, ECS, NUI)
-├── fiverust-cli/         # Cargo-style CLI
-├── fiverust-common/      # Shared types, protocol
-└── resources/            # Built-in resources
+??? fiverust-server/      # Core server (Rust, Tokio)
+??? fiverust-client/      # GTA V injection, hooking, NUI
+??? fiverust-sdk/         # Rust SDK (macros, ECS, NUI)
+??? fiverust-cli/         # Cargo-style CLI
+??? fiverust-common/      # Shared types, protocol
+??? resources/            # Built-in resources
 ```
 
 ## Platforms
@@ -163,3 +163,4 @@ fiverust/
 ## License
 
 FiveRust is licensed under the **MIT License**. See [LICENSE](https://github.com/RetrozDev/FiveRust/blob/main/LICENSE).
+

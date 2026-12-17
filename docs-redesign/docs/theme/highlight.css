@@ -1,0 +1,16 @@
+/* FiveRust docs – syntax highlighting (light) */
+.hljs { display: block; overflow-x: auto; color: #3a322b; background: transparent; }
+.hljs-comment, .hljs-quote { color: #8c8176; font-style: italic; }
+.hljs-keyword, .hljs-selector-tag, .hljs-doctag, .hljs-meta-keyword, .hljs-formula { color: #c2410c; }
+.hljs-built_in, .hljs-type, .hljs-class .hljs-title, .hljs-title.class_, .hljs-selector-id, .hljs-selector-class { color: #7e22ce; }
+.hljs-string, .hljs-regexp, .hljs-addition, .hljs-meta-string { color: #15803d; }
+.hljs-number, .hljs-literal, .hljs-symbol, .hljs-bullet { color: #b45309; }
+.hljs-title, .hljs-function .hljs-title, .hljs-section, .hljs-title.function_ { color: #1d4ed8; }
+.hljs-attr, .hljs-attribute, .hljs-variable, .hljs-template-variable, .hljs-name, .hljs-tag, .hljs-property { color: #0f766e; }
+.hljs-tag .hljs-name { color: #c2410c; }
+.hljs-meta, .hljs-meta .hljs-keyword, .hljs-link { color: #9a3412; }
+.hljs-params, .hljs-subst, .hljs-operator, .hljs-punctuation { color: #3a322b; }
+.hljs-deletion { color: #b91c1c; background: rgba(220,38,38,.10); }
+.hljs-addition { background: rgba(21,128,61,.10); }
+.hljs-emphasis { font-style: italic; }
+.hljs-strong { font-weight: 700; }

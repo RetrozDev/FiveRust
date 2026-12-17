@@ -5,7 +5,7 @@ name = "fiverust"
 version = "2.0.0"
 description = "Modern, clean documentation theme for FiveRust - inspired by Vite, Tailwind CSS, and shadcn/ui"
 author = "FiveRust Contributors"
-homepage = "https://github.com/fiverust/fiverust"
+homepage = "https://github.com/RetrozDev/FiveRust"
 license = "MIT"
 minimum_mdbook_version = "0.4.0"
 
@@ -84,7 +84,7 @@ enable_toc = true
 enable_copy_code = true
 
 # Social
-github_url = "https://github.com/fiverust/fiverust"
+github_url = "https://github.com/RetrozDev/FiveRust"
 discord_url = "https://discord.gg/fiverust"
 
 # Versions

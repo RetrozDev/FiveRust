@@ -15,7 +15,7 @@ exclude = ["examples/*", "tools/*", "docs/*"]
 version = "0.1.0"
 edition = "2021"
 license = "MIT"
-repository = "https://github.com/fiverust/fiverust"
+repository = "https://github.com/RetrozDev/FiveRust"
 authors = ["FiveRust Contributors"]
 description = "FiveM-compatible multiplayer platform in Rust"
 

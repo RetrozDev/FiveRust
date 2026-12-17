@@ -20,14 +20,14 @@ fiverust --version
 ### From Source
 
 ```bash
-git clone https://github.com/fiverust/fiverust.git
+git clone https://github.com/RetrozDev/FiveRust.git
 cd fiverust
 cargo install --path cli --locked
 ```
 
 ### Pre-built Binaries
 
-Download from [GitHub Releases](https://github.com/fiverust/fiverust/releases):
+Download from [GitHub Releases](https://github.com/RetrozDev/FiveRust/releases):
 
 | Platform | File |
 |----------|------|
@@ -120,13 +120,13 @@ fiverust completions powershell > fiverust.ps1
 
 ```bash
 # Pull the development image
-docker pull ghcr.io/fiverust/fiverust-dev:latest
+docker pull ghcr.io/retrozdev/fiverust-dev:latest
 
 # Run with your project mounted
 docker run -it --rm \
   -v $(pwd):/workspace \
   -w /workspace \
-  ghcr.io/fiverust/fiverust-dev:latest \
+  ghcr.io/retrozdev/fiverust-dev:latest \
   fiverust --help
 ```
 
