@@ -44,10 +44,6 @@ jobs:
         run: |
           cargo install mdbook-mermaid --locked
 
-      - name: Install mdbook-api-doc
-        run: |
-          cargo install mdbook-api-doc --locked
-
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:

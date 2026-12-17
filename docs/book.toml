@@ -58,22 +58,3 @@ enable = true
 enable = true
 command = "mmdc"
 args = ["--theme", "neutral", "--backgroundColor", "transparent"]
-
-[preprocessor.api-doc]
-enable = true
-# Generate API docs from Rust doc comments
-rustdoc-args = ["--document-private-items"]
-# Paths to include (relative to book root)
-paths = [
-    "../server-core/src",
-    "../client-core/src",
-    "../resource-system/src",
-    "../networking/src",
-    "../scripting-runtime/src",
-    "../rust-sdk/src",
-    "../cli/src"
-]
-# Output directory
-output = "api"
-# Index page
-index = "api/README.md"
