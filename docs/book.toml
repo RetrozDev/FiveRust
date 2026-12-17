@@ -36,9 +36,6 @@ boost-contents = 1
 [output.html.print]
 enable = false
 
-[output.html.copy-fonts]
-enable = true
-
 [build]
 build-dir = "build"
 create-missing = false
